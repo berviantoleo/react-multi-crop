@@ -3447,7 +3447,7 @@ __metadata:
     "@rollup/plugin-node-resolve": "npm:^16.0.3"
     "@rollup/plugin-typescript": "npm:^12.3.0"
     "@storybook/addon-a11y": "npm:^10.3.4"
-    "@storybook/addon-links": "npm:^10.3.4"
+    "@storybook/addon-links": "npm:^11.0.0"
     "@storybook/addon-webpack5-compiler-babel": "npm:^4.0.1"
     "@storybook/react": "npm:^10.3.4"
     "@storybook/react-webpack5": "npm:10.6.8"
@@ -7830,21 +7830,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@storybook/addon-links@npm:^10.3.4":
-  version: 10.6.8
-  resolution: "@storybook/addon-links@npm:10.6.8"
-  dependencies:
-    "@storybook/global": "npm:^5.0.0"
+"@storybook/addon-links@npm:^11.0.0":
+  version: 11.0.0
+  resolution: "@storybook/addon-links@npm:11.0.0"
   peerDependencies:
-    "@types/react": ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-    react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-    storybook: ^10.6.8
+    "@types/react": ^18.0.0 || ^19.0.0
+    react: ^18.0.0 || ^19.0.0
+    storybook: ^11.0.0
   peerDependenciesMeta:
     "@types/react":
       optional: true
     react:
       optional: true
-  checksum: 10/bc7bf67c5eedbb6592e41b2c20d983cb394b846c33d30f0ee996bad804fcd5c97ed36031eed83bb014c8ae0d20d79df0c065cc1d02014a2dbd02ed98976270b1
+  checksum: 10/30fad3cd27a5201a693bbfcf75b618288af6ddf1a4648271ab6aff99f28f68ef15fa9ca84ccdc029da4863c9600ba22117ef57bd0158979d75e2d92ec8134b6c
   languageName: node
   linkType: hard
 
