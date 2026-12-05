@@ -3589,7 +3589,7 @@ __metadata:
     "@rollup/plugin-babel": "npm:^7.1.0"
     "@rollup/plugin-node-resolve": "npm:^16.0.3"
     "@rollup/plugin-typescript": "npm:^12.3.0"
-    "@storybook/addon-a11y": "npm:^10.3.4"
+    "@storybook/addon-a11y": "npm:^11.0.0"
     "@storybook/addon-links": "npm:^11.0.0"
     "@storybook/addon-webpack5-compiler-babel": "npm:^4.0.1"
     "@storybook/react": "npm:^11.0.0"
@@ -7961,15 +7961,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@storybook/addon-a11y@npm:^10.3.4":
-  version: 10.6.8
-  resolution: "@storybook/addon-a11y@npm:10.6.8"
+"@storybook/addon-a11y@npm:^11.0.0":
+  version: 11.0.0
+  resolution: "@storybook/addon-a11y@npm:11.0.0"
   dependencies:
-    "@storybook/global": "npm:^5.0.0"
     axe-core: "npm:^4.2.0"
   peerDependencies:
-    storybook: ^10.6.8
-  checksum: 10/465f6016709cdc702ef4b8604669e3f70c6c62705694d813b20bbfde4bd60a216ae81e8745b282f4e231b44c57a1cdaeec25f8e175a2ca02ca1b1a1d3b0af3f7
+    storybook: ^11.0.0
+  checksum: 10/fda934334fb6d1d922cbe90708061e0235aa1fd0a7f944fae1d7320f722cc1b24ecba13f837e67a772a278c6613148d968c7aa6dcac27886f0daf24f44cdb9df
   languageName: node
   linkType: hard
 
