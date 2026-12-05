@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.44.22](https://github.com/berviantoleo/react-multi-crop/compare/%40berviantoleo%2Freact-multi-crop%400.44.21...%40berviantoleo%2Freact-multi-crop%400.44.22) (2026-12-05)
+
+**Note:** Version bump only for package @berviantoleo/react-multi-crop
+
 ## [0.44.21](https://github.com/berviantoleo/react-multi-crop/compare/%40berviantoleo%2Freact-multi-crop%400.44.20...%40berviantoleo%2Freact-multi-crop%400.44.21) (2026-12-05)
 
 **Note:** Version bump only for package @berviantoleo/react-multi-crop
