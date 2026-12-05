@@ -59,7 +59,7 @@
     "rollup-plugin-terser": "^7.0.2",
     "rollup-plugin-typescript2": "^0.37.0",
     "sass": "^1.99.0",
-    "storybook": "10.6.8",
+    "storybook": "11.0.0",
     "ts-jest": "^29.4.9"
   },
   "peerDependencies": {
