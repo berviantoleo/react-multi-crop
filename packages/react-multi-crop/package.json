@@ -36,7 +36,7 @@
     "@rollup/plugin-babel": "^7.1.0",
     "@rollup/plugin-node-resolve": "^16.0.3",
     "@rollup/plugin-typescript": "^12.3.0",
-    "@storybook/addon-a11y": "^10.3.4",
+    "@storybook/addon-a11y": "^11.0.0",
     "@storybook/addon-links": "^11.0.0",
     "@storybook/addon-webpack5-compiler-babel": "^4.0.1",
     "@storybook/react": "^11.0.0",
