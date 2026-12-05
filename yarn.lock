@@ -3592,7 +3592,7 @@ __metadata:
     "@storybook/addon-a11y": "npm:^10.3.4"
     "@storybook/addon-links": "npm:^11.0.0"
     "@storybook/addon-webpack5-compiler-babel": "npm:^4.0.1"
-    "@storybook/react": "npm:^10.3.4"
+    "@storybook/react": "npm:^11.0.0"
     "@storybook/react-webpack5": "npm:10.6.8"
     "@testing-library/dom": "npm:^10.4.1"
     "@testing-library/jest-dom": "npm:^7.0.0"
@@ -8134,7 +8134,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@storybook/react@npm:10.6.8, @storybook/react@npm:^10.3.4":
+"@storybook/react@npm:10.6.8":
   version: 10.6.8
   resolution: "@storybook/react@npm:10.6.8"
   dependencies:
@@ -8157,6 +8157,31 @@ __metadata:
     typescript:
       optional: true
   checksum: 10/1396d96b70db8c393903b451f31591c954800b33b6115085e68a2ae014ea07993ea499c1314b6f9361aca768918b8d0d112f6f5548b936a36ad0261ccae5bd89
+  languageName: node
+  linkType: hard
+
+"@storybook/react@npm:^11.0.0":
+  version: 11.0.0
+  resolution: "@storybook/react@npm:11.0.0"
+  peerDependencies:
+    "@types/react": ^18.0.0 || ^19.0.0
+    "@types/react-dom": ^18.0.0 || ^19.0.0
+    react: ^18.0.0 || ^19.0.0
+    react-docgen: ^8.0.2
+    react-docgen-typescript: ^2.2.2
+    react-dom: ^18.0.0 || ^19.0.0
+    storybook: ^11.0.0
+    typescript: ^5.9.0 || ^6.0.0 || ^7.0.0
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+    react-docgen:
+      optional: true
+    react-docgen-typescript:
+      optional: true
+  checksum: 10/6941092e954775981402fe298db54fe217f0f479c8e1bd7fdd8f062fc23e2a816298d8b56af83885095c94f614e146e29c1b5cb0d23acbb90688e69310bd3366
   languageName: node
   linkType: hard
 
