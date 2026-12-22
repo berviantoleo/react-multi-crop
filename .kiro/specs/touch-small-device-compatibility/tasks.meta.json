@@ -1,0 +1,531 @@
+{
+  "pbtResults": {
+    "1.5 Write property test for pan": {
+      "status": "passed",
+      "lastRunTimestamp": 1797920311307
+    },
+    "1.6 Write property test for double-tap detection": {
+      "status": "passed",
+      "lastRunTimestamp": 1797920317985
+    },
+    "1.3 Write property test for pinch zoom": {
+      "status": "passed",
+      "lastRunTimestamp": 1797920318681
+    },
+    "1.7 Write property test for touch corner size": {
+      "status": "passed",
+      "lastRunTimestamp": 1797920322380
+    },
+    "1.4 Write property test for pinch midpoint": {
+      "status": "passed",
+      "lastRunTimestamp": 1797920327247
+    },
+    "1.8 Write property test for responsive size": {
+      "status": "passed",
+      "lastRunTimestamp": 1797920374291
+    }
+  },
+  "executionHistory": {
+    "1.1 Create `src/ReactMultiCrop/touch.ts` with the constants and functions from the design": [
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920215475
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920222721
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920264876
+      }
+    ],
+    "1.2 Add `fast-check` as a dev dependency of `packages/react-multi-crop` using `yarn`": [
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920215573
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920224102
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920265128
+      }
+    ],
+    "1.3 Write property test for pinch zoom": [
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920215653
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920271017
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920336510
+      }
+    ],
+    "1.4 Write property test for pinch midpoint": [
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920215757
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920272905
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920337057
+      }
+    ],
+    "1.5 Write property test for pan": [
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920215822
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920274674
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920337569
+      }
+    ],
+    "1.6 Write property test for double-tap detection": [
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920215898
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920276344
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920338363
+      }
+    ],
+    "1.7 Write property test for touch corner size": [
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920215955
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920277941
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920338703
+      }
+    ],
+    "1.8 Write property test for responsive size": [
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920216022
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920343113
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920437024
+      }
+    ],
+    "2. Checkpoint": [
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920216102
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920443718
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920628334
+      }
+    ],
+    "3.1 Add `responsive` and `showDeleteButton` to `IReactMultiCropProps` and `defaultProps` (both `false`)": [
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920216168
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920344985
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920437312
+      }
+    ],
+    "3.2 Add `touchCornerSize` to `styleToFabricOptions` in `shapes.ts`, so creation and style updates both apply it": [
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920216231
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920445607
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920628672
+      }
+    ],
+    "3.3 Export `MIN_ZOOM` and `MAX_ZOOM` from `canvasInteractions.ts` and import them in `touch.ts`": [
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920216298
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920447600
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920629209
+      }
+    ],
+    "3.4 Write example tests for default props, `touchCornerSize` on created crops, and `touch-action: none` on the upper canvas": [
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920216357
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920635417
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920823389
+      }
+    ],
+    "4.1 Create `src/ReactMultiCrop/touchGestures.ts` with `enableTouchGestures`, call it from `initialCanvas`, and call its dispose function in the existing `componentWillUnmount`": [
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920216430
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920638642
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920824165
+      }
+    ],
+    "4.2 Implement pinch zoom and two-finger pan using `touch.ts`": [
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920216501
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920933546
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797921148346
+      }
+    ],
+    "4.3 Implement double-tap detection that calls the existing `doubleClickEvent`": [
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920216569
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797921160350
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797921260787
+      }
+    ],
+    "4.4 Confirm touch select, clear, move, resize, and `input.onChange` use the existing Fabric paths, and fix gaps found": [
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920216635
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797921267343
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797921372764
+      }
+    ],
+    "4.5 Write example tests for `zoomChanged` on pinch, `disableZoom`, gesture-end viewport refresh, double-tap create and duplicate, readonly blocking, and `onSelect`": [
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920216707
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797921379409
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797921482286
+      }
+    ],
+    "5. Checkpoint": [
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920216774
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797921486510
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797921533624
+      }
+    ],
+    "6.1 Render a `Delete selected` button in `render` when `showDeleteButton && !readonly`, calling `deleteShapes`": [
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920216840
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920833216
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920927183
+      }
+    ],
+    "6.2 Write example tests for button visibility, deletion with `input.onChange`, readonly blocking, and the Delete key regression": [
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920216919
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920935435
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797921149131
+      }
+    ],
+    "7.1 Add a `ResizeObserver` on the wrapper when `responsive` is true": [
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920216983
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920835561
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920927744
+      }
+    ],
+    "7.2 Write property test for resize preserving crop output": [
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920217049
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920937820
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797921149746
+      }
+    ],
+    "7.3 Write example test that non-responsive mode uses the `width` and `height` props": [
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920217117
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920939276
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797921150269
+      }
+    ],
+    "8.1 Document touch gestures and the new props in `documentation/index.md`": [
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920217180
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797921269254
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797921373384
+      }
+    ],
+    "8.2 Update `examples/demo` and the Storybook story to show touch use, `responsive`, and `showDeleteButton`": [
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920217251
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797921270959
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797921373706
+      }
+    ],
+    "9. Final checkpoint": [
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920217307
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797921540885
+      },
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797921638538
+      }
+    ],
+    "1. Add the pure touch helpers": [
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920437178
+      }
+    ],
+    "3. Wire props, touch corners, and page gesture handling": [
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797920823496
+      }
+    ],
+    "6. Implement keyboardless delete": [
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797921149201
+      }
+    ],
+    "7. Implement responsive canvas": [
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797921150344
+      }
+    ],
+    "8. Documentation, demo, and story": [
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797921373780
+      }
+    ],
+    "4. Implement touch gestures": [
+      {
+        "executionId": "d1201da9-efe8-447f-8169-3f3b8d429553",
+        "chatSessionId": "sess_7294016d-58f1-46c1-bd22-f34731a4ea81",
+        "timestamp": 1797921482361
+      }
+    ]
+  }
+}

@@ -1,8 +1,8 @@
 import { Canvas } from 'fabric';
 
 const REGEXP_ORIGINS = /^(\w+:)\/\/([^:/?#]*):?(\d*)/i;
-const MIN_ZOOM = 0.01;
-const MAX_ZOOM = 20;
+export const MIN_ZOOM = 0.01;
+export const MAX_ZOOM = 20;
 
 /** True when the URL has a different protocol, hostname or port than the current page. */
 export function isCrossOriginURL(url: string): boolean {

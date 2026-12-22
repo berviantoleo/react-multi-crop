@@ -34,6 +34,45 @@ Explore components <a href="components/" target="_blank">here</a>
 2. Mouse event, `double click` into box-crop will duplicate your box-crop.
 3. Also there are some action in button that can be used, add shape (box-crop), delete selected object (box-crop), select all (box-crop), and discard current active selection (box-crop).
 
+## Touch and Small Device Support
+
+ReactMultiCrop works on touchscreens and small screens. Mouse and keyboard behavior is unchanged.
+
+### Touch gestures
+
+| Gesture | Action |
+|:--------|:-------|
+| Pinch (two fingers) | Zoom in and out around the point between your fingers. The zoom stays between `0.01` and `20`, and `zoomChanged` is called with the new value. Ignored when `disableZoom` is `true`. |
+| Two-finger drag | Pan the image. No crop is moved, resized, or created while a pinch or pan is in progress. |
+| Double tap on empty area | Create a new box-crop at the tap position, like a mouse `double click`. |
+| Double tap on a box-crop | Duplicate that box-crop, like a mouse `double click`. |
+| Tap on a box-crop | Select it, and `onSelect` is called with its data. |
+| Tap on empty area | Clear the selection, and `onSelect` is called with `null`. |
+| One-finger drag on a box-crop | Move or resize it, depending on the touched control. |
+
+A double tap is two taps within 300 ms and within 20 CSS pixels of each other. When `readonly` is `true`, touch input cannot create, move, resize, or delete box-crops. Pinch and pan still work.
+
+Corner controls have a touch hit area of at least 24 CSS pixels. If `cornerSize` is larger than 24, `cornerSize` is used. The mouse corner size is unchanged (default `13`).
+
+The canvas handles its own touch gestures, so the page does not scroll or zoom while you touch the canvas. Touches outside the canvas scroll the page as usual.
+
+### New props
+
+| Prop | Type | Default | Description |
+|:-----|:-----|:--------|:------------|
+| `responsive` | `boolean` | `false` | Fit the canvas width to its parent container, never above the `width` prop. The height follows the image aspect ratio. Box-crops keep their relative position, and the `input.onChange` values do not change when the canvas is resized. When `false`, the `width` and `height` props are used as before. |
+| `showDeleteButton` | `boolean` | `false` | Show a `Delete selected` button that removes the selected box-crops, for devices without a keyboard. It is not shown when `readonly` is `true`. The `delete` key still works. |
+
+### Example
+
+```tsx
+<ReactMultiCrop
+  // ...
+  responsive
+  showDeleteButton
+/>
+```
+
 ## Style Management
 
 Each crop shape (box-crop) has six style properties: `borderColor`, `cornerColor`, `cornerSize`, `cropBackgroundColor`, `cropBackgroundOpacity`, and `transparentCorners`. You only need to set the values you want to change.

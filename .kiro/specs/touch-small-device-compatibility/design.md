@@ -2,22 +2,26 @@
 
 ## Overview
 
-ReactMultiCrop (Fabric.js 7, class component in `packages/react-multi-crop/src/ReactMultiCrop/ReactMultiCrop.tsx`) already receives pointer input through Fabric, so single-finger select, move, and resize work on touch devices. The gaps are the interactions that depend on a mouse or keyboard (wheel zoom, Alt + drag pan, `mouse:dblclick`, Delete key), small corner controls, no `touch-action` handling, and a fixed canvas size.
+ReactMultiCrop (Fabric.js 7.4, class component in `packages/react-multi-crop/src/ReactMultiCrop/ReactMultiCrop.tsx`) already receives pointer input through Fabric, so single-finger select, move, and resize work on touch devices. The gaps are the interactions that depend on a mouse or keyboard (wheel zoom, Alt + drag pan, `mouse:dblclick`, Delete key), small corner controls, and a fixed canvas size.
+
+The component has been split into helper modules, and the design follows that structure: `canvasInteractions.ts` (wheel zoom, Alt panning, `MIN_ZOOM`/`MAX_ZOOM`), `shapes.ts` (Rect creation and `styleToFabricOptions`), and `style.ts` (style resolution). The component keeps the canvas in `state.canvas` and in `this.canvasInstance`.
 
 Key decisions:
 
-- **Pure gesture math in a new module** (`src/ReactMultiCrop/touch.ts`). Pinch zoom, pan, double-tap detection, touch corner size, and responsive sizing are pure functions. This keeps them unit and property testable without Fabric or a browser.
-- **DOM pointer events for multi-touch.** Fabric 7 does not provide pinch gestures. The component attaches `pointerdown`, `pointermove`, `pointerup`, and `pointercancel` listeners to the canvas upper element (`canvas.upperCanvasEl`) and tracks active touch pointers in a `Map`. Only `pointerType === 'touch'` is handled, so mouse behavior is untouched.
-- **Double-tap is detected by the component**, because browsers do not fire `dblclick` for touch. A detected double-tap calls the existing `doubleClickEvent` with a synthetic options object, so creation and duplication logic is reused.
-- **Responsive sizing via `ResizeObserver`** on the wrapper element, enabled by a new optional `responsive` prop (default `false`). The canvas is resized with `setDimensions` and zoom scaled by the width ratio, so crops (stored in image-relative coordinates) keep their relative position.
+- **Pure gesture math in a new module** (`src/ReactMultiCrop/touch.ts`). Pinch zoom, pan, double-tap detection, touch corner size, and responsive sizing are pure functions. This keeps them unit and property testable without Fabric or a browser. `MIN_ZOOM` and `MAX_ZOOM` are exported from `canvasInteractions.ts` (currently private) and imported by `touch.ts`, so wheel and pinch share one bound.
+- **Gesture wiring in a new function `enableTouchGestures(canvas, options)`** in `src/ReactMultiCrop/touchGestures.ts`, mirroring `enablePanning`. It returns a dispose function that the component calls in `componentWillUnmount`. The component class only passes callbacks.
+- **DOM pointer events for multi-touch.** Fabric 7 does not provide pinch gestures. `enableTouchGestures` attaches `pointerdown`, `pointermove`, `pointerup`, and `pointercancel` listeners to `canvas.upperCanvasEl` and tracks active touch pointers in a `Map`. Only `pointerType === 'touch'` is handled, so mouse behavior is untouched. `canvas.off()` does not remove DOM listeners, so explicit removal is required.
+- **Double-tap is detected by `enableTouchGestures`**, because browsers do not fire `dblclick` for touch. A detected double-tap calls the existing `doubleClickEvent` with `{ e, target, scenePoint }`. `doubleClickEvent` already reads `scenePoint` (Fabric 7) and falls back to `absolutePointer`, so creation and duplication logic is reused.
+- **Responsive sizing via `ResizeObserver`** on the `#canvas-wrapper` element, enabled by a new optional `responsive` prop (default `false`). The canvas is resized with `setDimensions` and zoom scaled by the width ratio, so crops (stored in image-relative coordinates) keep their relative position. The `Container` component currently fixes `width` and `height` in pixels, so in responsive mode it receives `width="100%"` and no fixed height.
 - **Keyboardless delete** is a new optional `showDeleteButton` prop (default `false`) that renders a button calling the existing `deleteShapes`.
-- **Touch corner size** is applied by setting `touchCornerSize` on each Rect (Fabric's control hit area for touch) to `max(cornerSize, 24)`. Fabric already supports a separate `touchCornerSize`, so the mouse `cornerSize` is unchanged.
+- **Touch corner size** is set once in `styleToFabricOptions` (`shapes.ts`) as `touchCornerSize: max(cornerSize, 24)`. Fabric's `ControlProps` has a separate `touchCornerSize`, so the mouse `cornerSize` is unchanged. Because creation (`createRectFromAttribute`) and style updates (`applyStyle`) both go through this function, no other call site changes. When `cornerSize` is undefined the key is omitted today, so the function sets `touchCornerSize` to 24 in that case.
+- **`touch-action` is already handled by Fabric.** `CanvasDOMManager` applies `touch-action: none` to the upper canvas unless `allowTouchScrolling` is set, and this library does not set it. The design therefore adds no style code for Req 7; a test asserts the behavior so a Fabric upgrade cannot silently regress it.
 
 ## Architecture
 
 ```mermaid
 flowchart TD
-  U[Upper canvas element] -->|pointer events, touch only| G[Gesture tracker in ReactMultiCrop]
+  U[Upper canvas element] -->|pointer events, touch only| G[enableTouchGestures in touchGestures.ts]
   G -->|2 pointers| P[touch.ts: pinchZoom / panDelta]
   G -->|1 pointer, quick repeat| D[touch.ts: isDoubleTap]
   P --> V[Canvas zoomToPoint / viewportTransform]
@@ -79,25 +83,43 @@ export function responsiveSize(
 ): { width: number; height: number };
 ```
 
-### Changes in `ReactMultiCrop.tsx`
+### `touchGestures.ts`
 
-| Area | Change |
-| --- | --- |
-| `initialCanvas` | Attach pointer listeners on `canvas.upperCanvasEl`; set `touch-action: none` on the upper and lower canvas elements (Req 7). |
-| Pointer handlers | Track touch pointers. With two pointers: compute pinch (skipped when `disableZoom`) and pan, apply to the canvas, call `zoomChanged`, and set a `gestureActive` flag that disables `canvas.selection` and sets `canvas.skipTargetFind = true` so no crop is moved or created (Req 2.3). On gesture end, call `setViewportTransform` to refresh object coordinates (Req 2.2). |
-| Double-tap | With one pointer, on `pointerup` with no movement, call `isDoubleTap` against the previous tap. On true, call `canvas.findTarget`/pointer helpers to build `{ target, pointer, absolutePointer }` and call `doubleClickEvent`. Skipped in readonly mode and in the existing edit-mode-only wiring. |
-| Rect creation | `createObjectByAttribute` sets `touchCornerSize: touchCornerSize(cornerSize)`. `updateCropAttributes` and the per-clip style update in `componentDidUpdate` do the same. |
-| Responsive | When `responsive` is true, observe the wrapper with `ResizeObserver`. On change call `responsiveSize`, `canvas.setDimensions`, and rescale zoom by `newWidth / oldWidth`. Disconnect in `componentWillUnmount`. |
-| `render` | Render a `Delete selected` button when `showDeleteButton && !readonly`. |
-| `componentWillUnmount` | New. Removes pointer listeners and disconnects the observer. |
+```ts
+export interface TouchGestureOptions {
+  /** Read at event time so prop changes apply without re-subscribing. */
+  isZoomDisabled: () => boolean;
+  isReadonly: () => boolean;
+  onZoomChanged: (zoom: number) => void;
+  /** Called for a detected double-tap; the component passes `doubleClickEvent`. */
+  onDoubleTap: (event: { e: TPointerEvent; target?: FabricObject; scenePoint: Point }) => void;
+}
 
-Mouse paths (`mouse:wheel`, `mouse:down` Alt drag, `mouse:dblclick`, `keyboardHandler`) are not modified.
+/** Attaches touch listeners to canvas.upperCanvasEl. Returns a function that removes them. */
+export function enableTouchGestures(canvas: Canvas, options: TouchGestureOptions): () => void;
+```
+
+### Changes in `ReactMultiCrop.tsx`, `shapes.ts`, and `canvasInteractions.ts`
+
+| File | Area | Change |
+| --- | --- | --- |
+| `canvasInteractions.ts` | Exports | Export `MIN_ZOOM` and `MAX_ZOOM`. No behavior change. |
+| `shapes.ts` | `styleToFabricOptions` | Add `touchCornerSize: touchCornerSize(style.cornerSize)` to the returned options (Req 5). |
+| `touchGestures.ts` | Pointer handlers | Track touch pointers. With two pointers: compute pinch (skipped when `isZoomDisabled()`) and pan, apply to the canvas, call `onZoomChanged`, and set a gesture-active state that sets `canvas.selection = false` and `canvas.skipTargetFind = true` so no crop is moved or created (Req 2.3). On gesture end, call `setViewportTransform` to refresh object coordinates (Req 2.2) and restore the previous `selection` and `skipTargetFind` values. |
+| `touchGestures.ts` | Double-tap | With one pointer, on `pointerup` with little movement, call `isDoubleTap` against the previous tap. On true, build `{ e, target: canvas.findTarget(e).target, scenePoint: canvas.getScenePoint(e) }` and call `onDoubleTap`. Skipped when `isReadonly()` is true. |
+| `ReactMultiCrop.tsx` | `initialCanvas` | In the non-readonly branch and the readonly branch, call `enableTouchGestures` (readonly still allows pinch and pan) and store the dispose function in a private field. |
+| `ReactMultiCrop.tsx` | Responsive | When `responsive` is true, observe `#canvas-wrapper` with `ResizeObserver`. On change call `responsiveSize`, `canvas.setDimensions`, and rescale zoom by `newWidth / oldWidth`. `syncSize` and `loadImage` must not overwrite a responsive width (they currently assign `canvas.width` and `canvas.height` directly). |
+| `ReactMultiCrop.tsx` | `render` | Render a `Delete selected` button when `showDeleteButton && !readonly`. In responsive mode, pass `width="100%"` semantics to `Container` (no fixed pixel width or height). |
+| `ReactMultiCrop.tsx` | `componentWillUnmount` | Already disposes the canvas. Add: call the gesture dispose function and disconnect the observer before `canvas.off()`. |
+
+Mouse paths (`mouse:wheel`, `mouse:down` Alt drag, `mouse:dblclick`, `keyboardHandler`) are not modified. `enablePanning` and the gesture code both use `canvas.selection`, but Alt panning is mouse-only and touch pointers never set `altKey`, so they do not interact.
 
 ## Data Models
 
-- `Map<number, Point>` of active touch pointers, keyed by `pointerId`.
-- Gesture state: `{ startDistance, startZoom, prevMid }` while two pointers are down.
+- `Map<number, Point>` of active touch pointers, keyed by `pointerId`, local to the closure in `enableTouchGestures`.
+- Gesture state: `{ startDistance, startZoom, prevMid, savedSelection, savedSkipTargetFind }` while two pointers are down.
 - `lastTap: Tap | null`.
+- Points are in viewport (client-relative to the canvas element) coordinates; `canvas.getScenePoint(e)` converts to scene coordinates for creation.
 - No change to `IOutputData`, `ICropProps`, or `IRecordProps`.
 
 ## Error Handling
@@ -106,14 +128,15 @@ Mouse paths (`mouse:wheel`, `mouse:down` Alt drag, `mouse:dblclick`, `keyboardHa
 - `pointercancel` and `pointerup` on any tracked pointer end the gesture and clear state, restoring `selection` and `skipTargetFind`.
 - `ResizeObserver` is feature-checked. If it is unavailable, responsive mode logs a warning once and keeps the prop sizes.
 - A container width of 0 (hidden element) is ignored to avoid a zero-size canvas.
-- Responsive resize before the background image loads is deferred until `loadImage` runs, using the stored container width.
+- Responsive resize before the background image loads is deferred until `loadImage` runs, using the stored container width. `loadImage` then derives the height from the image ratio with the responsive width.
+- Gesture listeners are removed on unmount and when the canvas is replaced (StrictMode remount), so a disposed canvas never receives events.
 
 ## Testing Strategy
 
 Library: Jest with jsdom (existing). Property tests use `fast-check` (new dev dependency), at least 100 runs each. Tests go in `packages/react-multi-crop/test`. Each property test carries a comment `Feature: touch-small-device-compatibility, Property N`.
 
 - **Property tests** for `touch.ts` (below).
-- **Example tests** (React Testing Library with mocked Fabric canvas where needed): `zoomChanged` call on pinch; `disableZoom` ignores pinch; `setViewportTransform` on gesture end; double-tap create and duplicate; readonly blocks touch edits and delete; `onSelect` on select and clear; delete button renders only when enabled and removes selection; Delete key regression; default `cornerSize` 13; `responsive` default false and non-responsive sizing; `touch-action: none` style; existing wheel, Alt-drag, and double-click tests still pass.
+- **Example tests** (React Testing Library with mocked Fabric canvas where needed): `zoomChanged` call on pinch; `disableZoom` ignores pinch; `setViewportTransform` on gesture end; double-tap create and duplicate; readonly blocks touch edits and delete; `onSelect` on select and clear; delete button renders only when enabled and removes selection; Delete key regression; default `cornerSize` 13; `responsive` default false and non-responsive sizing; `touch-action: none` on `canvas.upperCanvasEl` (provided by Fabric); gesture listeners removed on unmount; existing wheel, Alt-drag, and double-click tests still pass.
 - **Manual or browser checks** (not automated in jsdom): single-finger move and resize through Fabric, no multi-touch edits during gestures, page scroll outside the canvas, Storybook story and demo on a phone-sized viewport.
 - **Docs and demo** (Req 8.3, 8.4): update `documentation/index.md` and `examples/demo`. Reviewed manually.
 
