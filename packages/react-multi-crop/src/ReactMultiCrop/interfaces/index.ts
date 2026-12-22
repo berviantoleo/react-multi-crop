@@ -64,6 +64,10 @@ export interface IReactMultiCropProps {
   tabIndex?: number;
   zoomChanged?(value: number): void;
   zoomLevel?: number;
+  /** Fit the canvas width to its parent container (never above `width`). Default false. */
+  responsive?: boolean;
+  /** Render a button that deletes the selected crops, for devices without a keyboard. Default false. */
+  showDeleteButton?: boolean;
   /** @deprecated use borderColor in record */
   borderColor?: string;
   /** @deprecated use cornerColor in record */

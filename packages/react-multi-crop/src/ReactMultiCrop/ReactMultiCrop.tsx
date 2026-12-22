@@ -19,6 +19,10 @@ import {
   getBackgroundImage,
   shapeToOutputData,
 } from './shapes';
+import { enableTouchGestures } from './touchGestures';
+import { responsiveSize } from './touch';
+
+let warnedNoResizeObserver = false;
 
 /** Finds the clipping matching a shape (or clipping) by non-null id or objectId. */
 function findClip(
@@ -61,11 +65,25 @@ class ReactMultiCrop extends Component<IReactMultiCropProps, IReactMultiCropStat
     record: {
       clippings: [],
     },
+    responsive: false,
+    showDeleteButton: false,
     width: 800,
     zoomChanged: undefined,
   };
 
   private canvasInstance: Canvas | null = null;
+
+  private disposeTouchGestures: (() => void) | null = null;
+
+  private wrapperRef = React.createRef<HTMLDivElement>();
+
+  private resizeObserver: ResizeObserver | null = null;
+
+  /** Last measured width of the wrapper, kept so a late image load can use it. */
+  private containerWidth: number | null = null;
+
+  /** Natural size of the background image once loaded. */
+  private imageSize: { width: number; height: number } | null = null;
 
   constructor(props: IReactMultiCropProps) {
     super(props);
@@ -97,6 +115,11 @@ class ReactMultiCrop extends Component<IReactMultiCropProps, IReactMultiCropStat
       return;
     }
     this.canvasInstance = null;
+    this.disposeTouchGestures?.();
+    this.disposeTouchGestures = null;
+    this.resizeObserver?.disconnect();
+    this.resizeObserver = null;
+    this.imageSize = null;
     canvas.off();
     try {
       // Fabric 7 returns a promise from dispose()
@@ -162,6 +185,10 @@ class ReactMultiCrop extends Component<IReactMultiCropProps, IReactMultiCropStat
 
   private syncSize(canvas: Canvas, prevProps: IReactMultiCropProps): boolean {
     const { height, width } = this.props;
+    if (this.resizeObserver) {
+      // responsive mode owns the canvas size
+      return false;
+    }
     let changed = false;
     if (height && height !== prevProps.height) {
       canvas.height = height;
@@ -223,10 +250,70 @@ class ReactMultiCrop extends Component<IReactMultiCropProps, IReactMultiCropStat
     canvas.on('selection:updated', selectionHandler);
     canvas.on('selection:cleared', this.selectionClearHandler.bind(this));
     enablePanning(canvas);
+    // touch gestures apply to both readonly (pinch/pan) and editable canvases
+    this.disposeTouchGestures?.();
+    this.disposeTouchGestures = enableTouchGestures(canvas, {
+      isZoomDisabled: () => !!this.props.disableZoom,
+      isReadonly: () => !!this.props.readonly,
+      onZoomChanged: (zoom) => this.props.zoomChanged?.(zoom),
+      onDoubleTap: (event) => this.doubleClickEvent(event as unknown as DoubleClickEvent),
+    });
 
     this.canvasInstance = canvas;
+    this.observeWrapper();
     // reset `initial` so a StrictMode remount reloads the image and crops
     this.setState({ canvas, initial: true }, this.initialImage.bind(this));
+  }
+
+  /** Observes the wrapper width when `responsive` is set. */
+  private observeWrapper(): void {
+    if (!this.props.responsive) {
+      return;
+    }
+    if (typeof ResizeObserver === 'undefined') {
+      if (!warnedNoResizeObserver) {
+        warnedNoResizeObserver = true;
+        console.warn('ResizeObserver is not available; responsive mode is disabled.');
+      }
+      return;
+    }
+    const wrapper = this.wrapperRef.current;
+    if (!wrapper) {
+      return;
+    }
+    this.resizeObserver = new ResizeObserver((entries) => {
+      const entry = entries[entries.length - 1];
+      this.handleResize(entry?.contentRect.width ?? wrapper.clientWidth);
+    });
+    this.resizeObserver.observe(wrapper);
+  }
+
+  private handleResize(containerWidth: number): void {
+    // a hidden element reports 0; keep the current size
+    if (!containerWidth || containerWidth <= 0) {
+      return;
+    }
+    this.containerWidth = containerWidth;
+    const canvas = this.canvasInstance;
+    const image = this.imageSize;
+    // before the image loads, loadImage uses the stored width
+    if (!canvas || !image || !canvas.width) {
+      return;
+    }
+    const size = responsiveSize(
+      containerWidth,
+      this.props.width ?? canvas.width,
+      image.width,
+      image.height,
+    );
+    if (size.width === canvas.width) {
+      return;
+    }
+    const ratio = size.width / canvas.width;
+    const zoom = canvas.getZoom() * ratio;
+    canvas.setDimensions(size);
+    canvas.setZoom(zoom);
+    canvas.requestRenderAll();
   }
 
   changeImage(): void {
@@ -265,9 +352,21 @@ class ReactMultiCrop extends Component<IReactMultiCropProps, IReactMultiCropStat
       return;
     }
     const { zoomLevel } = this.props;
-    // keep the image ratio
-    canvas.height = canvas.width * (img.height / img.width);
-    canvas.setZoom(zoomLevel || canvas.width / img.width);
+    if (this.resizeObserver) {
+      this.imageSize = { width: img.width, height: img.height };
+      const size = responsiveSize(
+        this.containerWidth ?? canvas.width,
+        this.props.width ?? canvas.width,
+        img.width,
+        img.height,
+      );
+      canvas.setDimensions(size);
+      canvas.setZoom(zoomLevel || size.width / img.width);
+    } else {
+      // keep the image ratio
+      canvas.height = canvas.width * (img.height / img.width);
+      canvas.setZoom(zoomLevel || canvas.width / img.width);
+    }
     canvas.backgroundImage = img;
     if (initial) {
       this.setState({ initial: false }, this.initialObjects.bind(this));
@@ -491,15 +590,24 @@ class ReactMultiCrop extends Component<IReactMultiCropProps, IReactMultiCropStat
   }
 
   render(): React.JSX.Element {
-    const { height, id, readonly, style, width, tabIndex } = this.props;
+    const { height, id, readonly, responsive, style, width, tabIndex } = this.props;
 
     return (
-      <div id="canvas-wrapper" style={style}>
-        <Container row width={width} height={height}>
+      <div id="canvas-wrapper" style={style} ref={this.wrapperRef}>
+        <Container
+          row
+          width={responsive ? undefined : width}
+          height={responsive ? undefined : height}
+        >
           <div onKeyDown={!readonly ? this.keyboardHandler : undefined} tabIndex={tabIndex ?? 0}>
             <canvas id={id} height={height} style={{ border: '0px solid #aaa' }} width={width} />
           </div>
         </Container>
+        {this.props.showDeleteButton && !readonly && (
+          <button type="button" onClick={this.deleteShapes}>
+            Delete selected
+          </button>
+        )}
       </div>
     );
   }

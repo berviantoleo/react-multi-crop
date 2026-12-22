@@ -34,6 +34,32 @@ export const DefaultEditable: Story = {
   },
 };
 
+export const TouchAndResponsive: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'For touch and small screens. Pinch to zoom, drag with two fingers to pan, double-tap to create a crop (double-tap a crop to duplicate it), and use the Delete selected button to remove a crop without a keyboard. The canvas fits its container width. Try a phone-sized viewport.',
+      },
+    },
+    viewport: { defaultViewport: 'mobile1' },
+  },
+  args: {
+    id: 'touchResponsive',
+    image: 'https://picsum.photos/800',
+    readonly: false,
+    responsive: true,
+    showDeleteButton: true,
+    includeDataUrl: false,
+    includeHtmlCanvas: false,
+    cropBackgroundColor: 'yellow',
+    cropBackgroundOpacity: 0.3,
+    input: {
+      onChange: fn(),
+    },
+  },
+};
+
 export const DefaultReadOnly: Story = {
   args: {
     id: 'defaultReadonly',

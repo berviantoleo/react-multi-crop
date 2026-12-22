@@ -1,6 +1,7 @@
 import { Canvas, FabricImage, FabricObject, Rect } from 'fabric';
 import { v4 as uuidv4 } from 'uuid';
 import { IAttribute, ICoord, ICropStyle, IOutputData, IRectCoord } from './interfaces';
+import { touchCornerSize } from './touch';
 
 export interface IOutputOptions {
   includeDataUrl?: boolean;
@@ -25,6 +26,7 @@ export function styleToFabricOptions(style: ICropStyle): Record<string, unknown>
   if (style.borderColor !== undefined) options.borderColor = style.borderColor;
   if (style.cornerColor !== undefined) options.cornerColor = style.cornerColor;
   if (style.cornerSize !== undefined) options.cornerSize = style.cornerSize;
+  options.touchCornerSize = touchCornerSize(style.cornerSize);
   if (style.transparentCorners !== undefined) {
     options.transparentCorners = style.transparentCorners;
   }
