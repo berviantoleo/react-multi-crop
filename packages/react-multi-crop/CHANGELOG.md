@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.47.0](https://github.com/berviantoleo/react-multi-crop/compare/%40berviantoleo%2Freact-multi-crop%400.46.0...%40berviantoleo%2Freact-multi-crop%400.47.0) (2026-12-22)
+
+### Features
+
+- Support mobile/touchscreen ([#4017](https://github.com/berviantoleo/react-multi-crop/issues/4017)) ([a0a530b](https://github.com/berviantoleo/react-multi-crop/commit/a0a530b3a9a91c5823c74a0b72d1d499e4b638b2))
+
 # [0.46.0](https://github.com/berviantoleo/react-multi-crop/compare/%40berviantoleo%2Freact-multi-crop%400.45.1...%40berviantoleo%2Freact-multi-crop%400.46.0) (2026-12-22)
 
 ### Features
