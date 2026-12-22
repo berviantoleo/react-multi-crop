@@ -43,7 +43,7 @@
     "packages/*",
     "examples/*"
   ],
-  "packageManager": "yarn@4.12.0",
+  "packageManager": "yarn@4.19.0",
   "resolutions": {
     "jest": "^30.3.0",
     "@storybook/addon-webpack5-compiler-babel/@babel/core": "^8.0.1"
