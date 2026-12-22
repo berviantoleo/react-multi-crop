@@ -34,6 +34,54 @@ Explore components <a href="components/" target="_blank">here</a>
 2. Mouse event, `double click` into box-crop will duplicate your box-crop.
 3. Also there are some action in button that can be used, add shape (box-crop), delete selected object (box-crop), select all (box-crop), and discard current active selection (box-crop).
 
+## Style Management
+
+Each crop shape (box-crop) has six style properties: `borderColor`, `cornerColor`, `cornerSize`, `cropBackgroundColor`, `cropBackgroundOpacity`, and `transparentCorners`. You only need to set the values you want to change.
+
+### Resolution order
+
+Each property is resolved on its own, using the first source that defines it (highest priority first):
+
+1. **Clip style**: the `style` object (`ICropStyle`) of a clipping in `record.clippings`.
+2. **Component style props**: the top-level props `borderColor`, `cornerColor`, `cornerSize`, `cropBackgroundColor`, `cropBackgroundOpacity`, and `transparentCorners`.
+3. **Library defaults**: the values in the table below.
+4. **Fabric `Rect` class defaults**: if no source defines a property, the property is left unset and Fabric.js applies its own default for `Rect`.
+
+A property that is `undefined` in one source falls back to the next source. A style set on one clipping applies to that clipping only. It never affects other clippings.
+
+### Falsy values are honored
+
+Only `undefined` means "not set". The values `0`, `false`, and `''` (empty string) are applied as given. For example, `cornerSize: 0`, `cropBackgroundOpacity: 0`, and `transparentCorners: false` in a clip style take effect, and are not replaced by a default.
+
+### Default values
+
+| Property | Default |
+|:---------|:--------|
+| `borderColor` | `'black'` |
+| `cornerColor` | `'black'` |
+| `cornerSize` | `13` |
+| `cropBackgroundColor` | `'yellow'` |
+| `cropBackgroundOpacity` | `0.5` |
+| `transparentCorners` | `true` |
+
+These apply when you pass no style at all. If you reset a style prop to `undefined`, its library default is applied again.
+
+### Example
+
+```tsx
+<ReactMultiCrop
+  // Component style: applies to every clipping that does not set its own value
+  borderColor="red"
+  record={{
+    // ...
+    clippings: [
+      { /* ... */ style: { cornerSize: 0, transparentCorners: false } }, // borderColor is red
+      { /* ... */ },                                                     // all component/library values
+    ],
+  }}
+/>
+```
+
 ## LICENSE
 
 MIT
