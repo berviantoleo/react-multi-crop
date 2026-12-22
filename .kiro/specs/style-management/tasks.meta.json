@@ -1,0 +1,474 @@
+{
+  "pbtResults": {
+    "1.4 Write property test for independent properties": {
+      "status": "passed",
+      "lastRunTimestamp": 1797912148493
+    },
+    "1.7 Write property test for resolver purity": {
+      "status": "passed",
+      "lastRunTimestamp": 1797912161632
+    },
+    "1.6 Write property test for clip isolation": {
+      "status": "passed",
+      "lastRunTimestamp": 1797912151575
+    },
+    "1.3 Write property test for precedence resolution": {
+      "status": "passed",
+      "lastRunTimestamp": 1797912096742
+    },
+    "1.5 Write property test for omitted unset keys": {
+      "status": "passed",
+      "lastRunTimestamp": 1797912150602
+    }
+  },
+  "executionHistory": {
+    "1.1 Create `src/ReactMultiCrop/style.ts` with `DEFAULT_CROP_STYLE`, `resolveCropStyle`, and `componentStyleFromProps`": [
+      {
+        "executionId": "8f16277a-c99e-43c2-9a5a-8bd16cfd9b28",
+        "chatSessionId": "sess_8395e2c1-07b7-4b90-9fe0-e6531c043aa3",
+        "timestamp": 1797909305888
+      },
+      {
+        "executionId": "8f16277a-c99e-43c2-9a5a-8bd16cfd9b28",
+        "chatSessionId": "sess_8395e2c1-07b7-4b90-9fe0-e6531c043aa3",
+        "timestamp": 1797909314940
+      },
+      {
+        "executionId": "8f16277a-c99e-43c2-9a5a-8bd16cfd9b28",
+        "chatSessionId": "sess_8395e2c1-07b7-4b90-9fe0-e6531c043aa3",
+        "timestamp": 1797909547396
+      }
+    ],
+    "1.2 Add `fast-check` as a devDependency of `packages/react-multi-crop` using `yarn`": [
+      {
+        "executionId": "8f16277a-c99e-43c2-9a5a-8bd16cfd9b28",
+        "chatSessionId": "sess_8395e2c1-07b7-4b90-9fe0-e6531c043aa3",
+        "timestamp": 1797909306035
+      },
+      {
+        "executionId": "8f16277a-c99e-43c2-9a5a-8bd16cfd9b28",
+        "chatSessionId": "sess_8395e2c1-07b7-4b90-9fe0-e6531c043aa3",
+        "timestamp": 1797909316592
+      },
+      {
+        "executionId": "8f16277a-c99e-43c2-9a5a-8bd16cfd9b28",
+        "chatSessionId": "sess_8395e2c1-07b7-4b90-9fe0-e6531c043aa3",
+        "timestamp": 1797909547677
+      }
+    ],
+    "1.3 Write property test for precedence resolution": [
+      {
+        "executionId": "8f16277a-c99e-43c2-9a5a-8bd16cfd9b28",
+        "chatSessionId": "sess_8395e2c1-07b7-4b90-9fe0-e6531c043aa3",
+        "timestamp": 1797909306117
+      },
+      {
+        "executionId": "8f16277a-c99e-43c2-9a5a-8bd16cfd9b28",
+        "chatSessionId": "sess_8395e2c1-07b7-4b90-9fe0-e6531c043aa3",
+        "timestamp": 1797909554604
+      },
+      {
+        "executionId": "64708621-5fb8-42e7-8c69-cbe765cbb950",
+        "chatSessionId": "sess_f1ab8804-2870-45c0-a19a-927a20094ba8",
+        "timestamp": 1797910521581
+      },
+      {
+        "executionId": "64708621-5fb8-42e7-8c69-cbe765cbb950",
+        "chatSessionId": "sess_f1ab8804-2870-45c0-a19a-927a20094ba8",
+        "timestamp": 1797910522298
+      },
+      {
+        "executionId": "64708621-5fb8-42e7-8c69-cbe765cbb950",
+        "chatSessionId": "sess_f1ab8804-2870-45c0-a19a-927a20094ba8",
+        "timestamp": 1797910530345
+      },
+      {
+        "executionId": "d4af2685-2215-43eb-9a65-5912119f1771",
+        "chatSessionId": "sess_a9a57eb0-e9e4-4a82-8703-69e7cea910d2",
+        "timestamp": 1797911846075
+      },
+      {
+        "executionId": "d4af2685-2215-43eb-9a65-5912119f1771",
+        "chatSessionId": "sess_a9a57eb0-e9e4-4a82-8703-69e7cea910d2",
+        "timestamp": 1797912119541
+      }
+    ],
+    "1.4 Write property test for independent properties": [
+      {
+        "executionId": "8f16277a-c99e-43c2-9a5a-8bd16cfd9b28",
+        "chatSessionId": "sess_8395e2c1-07b7-4b90-9fe0-e6531c043aa3",
+        "timestamp": 1797909306198
+      },
+      {
+        "executionId": "8f16277a-c99e-43c2-9a5a-8bd16cfd9b28",
+        "chatSessionId": "sess_8395e2c1-07b7-4b90-9fe0-e6531c043aa3",
+        "timestamp": 1797909556470
+      },
+      {
+        "executionId": "64708621-5fb8-42e7-8c69-cbe765cbb950",
+        "chatSessionId": "sess_f1ab8804-2870-45c0-a19a-927a20094ba8",
+        "timestamp": 1797910521783
+      },
+      {
+        "executionId": "64708621-5fb8-42e7-8c69-cbe765cbb950",
+        "chatSessionId": "sess_f1ab8804-2870-45c0-a19a-927a20094ba8",
+        "timestamp": 1797910522417
+      },
+      {
+        "executionId": "64708621-5fb8-42e7-8c69-cbe765cbb950",
+        "chatSessionId": "sess_f1ab8804-2870-45c0-a19a-927a20094ba8",
+        "timestamp": 1797910532202
+      },
+      {
+        "executionId": "d4af2685-2215-43eb-9a65-5912119f1771",
+        "chatSessionId": "sess_a9a57eb0-e9e4-4a82-8703-69e7cea910d2",
+        "timestamp": 1797912125570
+      },
+      {
+        "executionId": "d4af2685-2215-43eb-9a65-5912119f1771",
+        "chatSessionId": "sess_a9a57eb0-e9e4-4a82-8703-69e7cea910d2",
+        "timestamp": 1797912170857
+      }
+    ],
+    "1.5 Write property test for omitted unset keys": [
+      {
+        "executionId": "8f16277a-c99e-43c2-9a5a-8bd16cfd9b28",
+        "chatSessionId": "sess_8395e2c1-07b7-4b90-9fe0-e6531c043aa3",
+        "timestamp": 1797909306312
+      },
+      {
+        "executionId": "8f16277a-c99e-43c2-9a5a-8bd16cfd9b28",
+        "chatSessionId": "sess_8395e2c1-07b7-4b90-9fe0-e6531c043aa3",
+        "timestamp": 1797909558346
+      },
+      {
+        "executionId": "64708621-5fb8-42e7-8c69-cbe765cbb950",
+        "chatSessionId": "sess_f1ab8804-2870-45c0-a19a-927a20094ba8",
+        "timestamp": 1797910521915
+      },
+      {
+        "executionId": "64708621-5fb8-42e7-8c69-cbe765cbb950",
+        "chatSessionId": "sess_f1ab8804-2870-45c0-a19a-927a20094ba8",
+        "timestamp": 1797910522561
+      },
+      {
+        "executionId": "64708621-5fb8-42e7-8c69-cbe765cbb950",
+        "chatSessionId": "sess_f1ab8804-2870-45c0-a19a-927a20094ba8",
+        "timestamp": 1797910534028
+      },
+      {
+        "executionId": "d4af2685-2215-43eb-9a65-5912119f1771",
+        "chatSessionId": "sess_a9a57eb0-e9e4-4a82-8703-69e7cea910d2",
+        "timestamp": 1797912127470
+      },
+      {
+        "executionId": "d4af2685-2215-43eb-9a65-5912119f1771",
+        "chatSessionId": "sess_a9a57eb0-e9e4-4a82-8703-69e7cea910d2",
+        "timestamp": 1797912171089
+      }
+    ],
+    "1.6 Write property test for clip isolation": [
+      {
+        "executionId": "8f16277a-c99e-43c2-9a5a-8bd16cfd9b28",
+        "chatSessionId": "sess_8395e2c1-07b7-4b90-9fe0-e6531c043aa3",
+        "timestamp": 1797909306389
+      },
+      {
+        "executionId": "8f16277a-c99e-43c2-9a5a-8bd16cfd9b28",
+        "chatSessionId": "sess_8395e2c1-07b7-4b90-9fe0-e6531c043aa3",
+        "timestamp": 1797909560203
+      },
+      {
+        "executionId": "64708621-5fb8-42e7-8c69-cbe765cbb950",
+        "chatSessionId": "sess_f1ab8804-2870-45c0-a19a-927a20094ba8",
+        "timestamp": 1797910522037
+      },
+      {
+        "executionId": "64708621-5fb8-42e7-8c69-cbe765cbb950",
+        "chatSessionId": "sess_f1ab8804-2870-45c0-a19a-927a20094ba8",
+        "timestamp": 1797910522741
+      },
+      {
+        "executionId": "64708621-5fb8-42e7-8c69-cbe765cbb950",
+        "chatSessionId": "sess_f1ab8804-2870-45c0-a19a-927a20094ba8",
+        "timestamp": 1797910535908
+      },
+      {
+        "executionId": "d4af2685-2215-43eb-9a65-5912119f1771",
+        "chatSessionId": "sess_a9a57eb0-e9e4-4a82-8703-69e7cea910d2",
+        "timestamp": 1797912129334
+      },
+      {
+        "executionId": "d4af2685-2215-43eb-9a65-5912119f1771",
+        "chatSessionId": "sess_a9a57eb0-e9e4-4a82-8703-69e7cea910d2",
+        "timestamp": 1797912171490
+      }
+    ],
+    "1.7 Write property test for resolver purity": [
+      {
+        "executionId": "8f16277a-c99e-43c2-9a5a-8bd16cfd9b28",
+        "chatSessionId": "sess_8395e2c1-07b7-4b90-9fe0-e6531c043aa3",
+        "timestamp": 1797909306462
+      },
+      {
+        "executionId": "8f16277a-c99e-43c2-9a5a-8bd16cfd9b28",
+        "chatSessionId": "sess_8395e2c1-07b7-4b90-9fe0-e6531c043aa3",
+        "timestamp": 1797909561845
+      },
+      {
+        "executionId": "64708621-5fb8-42e7-8c69-cbe765cbb950",
+        "chatSessionId": "sess_f1ab8804-2870-45c0-a19a-927a20094ba8",
+        "timestamp": 1797910522176
+      },
+      {
+        "executionId": "64708621-5fb8-42e7-8c69-cbe765cbb950",
+        "chatSessionId": "sess_f1ab8804-2870-45c0-a19a-927a20094ba8",
+        "timestamp": 1797910522917
+      },
+      {
+        "executionId": "64708621-5fb8-42e7-8c69-cbe765cbb950",
+        "chatSessionId": "sess_f1ab8804-2870-45c0-a19a-927a20094ba8",
+        "timestamp": 1797910537738
+      },
+      {
+        "executionId": "d4af2685-2215-43eb-9a65-5912119f1771",
+        "chatSessionId": "sess_a9a57eb0-e9e4-4a82-8703-69e7cea910d2",
+        "timestamp": 1797912133850
+      },
+      {
+        "executionId": "d4af2685-2215-43eb-9a65-5912119f1771",
+        "chatSessionId": "sess_a9a57eb0-e9e4-4a82-8703-69e7cea910d2",
+        "timestamp": 1797912171906
+      }
+    ],
+    "2. Checkpoint": [
+      {
+        "executionId": "8f16277a-c99e-43c2-9a5a-8bd16cfd9b28",
+        "chatSessionId": "sess_8395e2c1-07b7-4b90-9fe0-e6531c043aa3",
+        "timestamp": 1797909306558
+      },
+      {
+        "executionId": "a23c4f41-f837-4c5d-aa1b-12f43df80b54",
+        "chatSessionId": "sess_787efe04-2ac0-4cc2-bca5-3e0dd8f93aa7",
+        "timestamp": 1797912193848
+      },
+      {
+        "executionId": "5e7882f8-744c-419d-b85c-91a9ae227155",
+        "chatSessionId": "sess_787efe04-2ac0-4cc2-bca5-3e0dd8f93aa7",
+        "timestamp": 1797912919213
+      }
+    ],
+    "3.1 Build `defaultProps` style values from `DEFAULT_CROP_STYLE` with unchanged values": [
+      {
+        "executionId": "8f16277a-c99e-43c2-9a5a-8bd16cfd9b28",
+        "chatSessionId": "sess_8395e2c1-07b7-4b90-9fe0-e6531c043aa3",
+        "timestamp": 1797909306614
+      },
+      {
+        "executionId": "5868a117-c97b-46e3-b91c-e9009c7078bc",
+        "chatSessionId": "sess_b92493ff-5198-43d1-b859-bd4114bbf3bc",
+        "timestamp": 1797913812351
+      }
+    ],
+    "3.2 Update `createObjectByAttribute` to pass only defined style keys to `new Rect`": [
+      {
+        "executionId": "8f16277a-c99e-43c2-9a5a-8bd16cfd9b28",
+        "chatSessionId": "sess_8395e2c1-07b7-4b90-9fe0-e6531c043aa3",
+        "timestamp": 1797909306692
+      },
+      {
+        "executionId": "5868a117-c97b-46e3-b91c-e9009c7078bc",
+        "chatSessionId": "sess_b92493ff-5198-43d1-b859-bd4114bbf3bc",
+        "timestamp": 1797913812514
+      }
+    ],
+    "3.3 Update `initialObjects` to resolve a fresh style per clipping": [
+      {
+        "executionId": "8f16277a-c99e-43c2-9a5a-8bd16cfd9b28",
+        "chatSessionId": "sess_8395e2c1-07b7-4b90-9fe0-e6531c043aa3",
+        "timestamp": 1797909306762
+      },
+      {
+        "executionId": "5868a117-c97b-46e3-b91c-e9009c7078bc",
+        "chatSessionId": "sess_b92493ff-5198-43d1-b859-bd4114bbf3bc",
+        "timestamp": 1797913813067
+      }
+    ],
+    "3.4 Update `addNew` and `doubleClickEvent` to resolve with no Clip_Style": [
+      {
+        "executionId": "8f16277a-c99e-43c2-9a5a-8bd16cfd9b28",
+        "chatSessionId": "sess_8395e2c1-07b7-4b90-9fe0-e6531c043aa3",
+        "timestamp": 1797909306843
+      },
+      {
+        "executionId": "5868a117-c97b-46e3-b91c-e9009c7078bc",
+        "chatSessionId": "sess_b92493ff-5198-43d1-b859-bd4114bbf3bc",
+        "timestamp": 1797913813867
+      }
+    ],
+    "3.5 Replace `updateCropAttributes` with an `applyStyle(rect, style)` helper that sets only defined keys": [
+      {
+        "executionId": "8f16277a-c99e-43c2-9a5a-8bd16cfd9b28",
+        "chatSessionId": "sess_8395e2c1-07b7-4b90-9fe0-e6531c043aa3",
+        "timestamp": 1797909306923
+      },
+      {
+        "executionId": "5868a117-c97b-46e3-b91c-e9009c7078bc",
+        "chatSessionId": "sess_b92493ff-5198-43d1-b859-bd4114bbf3bc",
+        "timestamp": 1797913814391
+      }
+    ],
+    "3.6 Update `componentDidUpdate` to recompute per shape using the matching clipping, matching only on non-null `id` or `objectId`": [
+      {
+        "executionId": "8f16277a-c99e-43c2-9a5a-8bd16cfd9b28",
+        "chatSessionId": "sess_8395e2c1-07b7-4b90-9fe0-e6531c043aa3",
+        "timestamp": 1797909306988
+      },
+      {
+        "executionId": "5868a117-c97b-46e3-b91c-e9009c7078bc",
+        "chatSessionId": "sess_b92493ff-5198-43d1-b859-bd4114bbf3bc",
+        "timestamp": 1797913814920
+      }
+    ],
+    "4.1 Confirm Fabric canvas creation works in the Jest setup and add a test helper that returns the canvas `Rect` objects": [
+      {
+        "executionId": "8f16277a-c99e-43c2-9a5a-8bd16cfd9b28",
+        "chatSessionId": "sess_8395e2c1-07b7-4b90-9fe0-e6531c043aa3",
+        "timestamp": 1797909307065
+      },
+      {
+        "executionId": "5868a117-c97b-46e3-b91c-e9009c7078bc",
+        "chatSessionId": "sess_b92493ff-5198-43d1-b859-bd4114bbf3bc",
+        "timestamp": 1797913825328
+      },
+      {
+        "executionId": "5868a117-c97b-46e3-b91c-e9009c7078bc",
+        "chatSessionId": "sess_b92493ff-5198-43d1-b859-bd4114bbf3bc",
+        "timestamp": 1797913959109
+      }
+    ],
+    "4.2 Write example tests for initial render, no-style render, and props-only render": [
+      {
+        "executionId": "8f16277a-c99e-43c2-9a5a-8bd16cfd9b28",
+        "chatSessionId": "sess_8395e2c1-07b7-4b90-9fe0-e6531c043aa3",
+        "timestamp": 1797909307138
+      },
+      {
+        "executionId": "5868a117-c97b-46e3-b91c-e9009c7078bc",
+        "chatSessionId": "sess_b92493ff-5198-43d1-b859-bd4114bbf3bc",
+        "timestamp": 1797913965506
+      },
+      {
+        "executionId": "5868a117-c97b-46e3-b91c-e9009c7078bc",
+        "chatSessionId": "sess_b92493ff-5198-43d1-b859-bd4114bbf3bc",
+        "timestamp": 1797914076696
+      }
+    ],
+    "4.3 Write example tests for added shapes": [
+      {
+        "executionId": "8f16277a-c99e-43c2-9a5a-8bd16cfd9b28",
+        "chatSessionId": "sess_8395e2c1-07b7-4b90-9fe0-e6531c043aa3",
+        "timestamp": 1797909307219
+      },
+      {
+        "executionId": "5868a117-c97b-46e3-b91c-e9009c7078bc",
+        "chatSessionId": "sess_b92493ff-5198-43d1-b859-bd4114bbf3bc",
+        "timestamp": 1797913967341
+      },
+      {
+        "executionId": "5868a117-c97b-46e3-b91c-e9009c7078bc",
+        "chatSessionId": "sess_b92493ff-5198-43d1-b859-bd4114bbf3bc",
+        "timestamp": 1797914079708
+      }
+    ],
+    "4.4 Write example tests for prop changes, clip style changes, and clearing a clip property": [
+      {
+        "executionId": "8f16277a-c99e-43c2-9a5a-8bd16cfd9b28",
+        "chatSessionId": "sess_8395e2c1-07b7-4b90-9fe0-e6531c043aa3",
+        "timestamp": 1797909307282
+      },
+      {
+        "executionId": "5868a117-c97b-46e3-b91c-e9009c7078bc",
+        "chatSessionId": "sess_b92493ff-5198-43d1-b859-bd4114bbf3bc",
+        "timestamp": 1797913969718
+      },
+      {
+        "executionId": "5868a117-c97b-46e3-b91c-e9009c7078bc",
+        "chatSessionId": "sess_b92493ff-5198-43d1-b859-bd4114bbf3bc",
+        "timestamp": 1797914083841
+      }
+    ],
+    "5.1 Document the resolution order and default values in `documentation/index.md`": [
+      {
+        "executionId": "8f16277a-c99e-43c2-9a5a-8bd16cfd9b28",
+        "chatSessionId": "sess_8395e2c1-07b7-4b90-9fe0-e6531c043aa3",
+        "timestamp": 1797909307343
+      },
+      {
+        "executionId": "5868a117-c97b-46e3-b91c-e9009c7078bc",
+        "chatSessionId": "sess_b92493ff-5198-43d1-b859-bd4114bbf3bc",
+        "timestamp": 1797913971383
+      },
+      {
+        "executionId": "5868a117-c97b-46e3-b91c-e9009c7078bc",
+        "chatSessionId": "sess_b92493ff-5198-43d1-b859-bd4114bbf3bc",
+        "timestamp": 1797914088004
+      }
+    ],
+    "6. Final checkpoint": [
+      {
+        "executionId": "8f16277a-c99e-43c2-9a5a-8bd16cfd9b28",
+        "chatSessionId": "sess_8395e2c1-07b7-4b90-9fe0-e6531c043aa3",
+        "timestamp": 1797909307428
+      },
+      {
+        "executionId": "5868a117-c97b-46e3-b91c-e9009c7078bc",
+        "chatSessionId": "sess_b92493ff-5198-43d1-b859-bd4114bbf3bc",
+        "timestamp": 1797914093137
+      },
+      {
+        "executionId": "5868a117-c97b-46e3-b91c-e9009c7078bc",
+        "chatSessionId": "sess_b92493ff-5198-43d1-b859-bd4114bbf3bc",
+        "timestamp": 1797914139621
+      }
+    ],
+    "1. Add the style resolver module": [
+      {
+        "executionId": "0d07fb5c-8aa9-4559-be24-8cbb97037923",
+        "chatSessionId": "sess_09287efc-5ad8-4d8c-be2b-51197a9f7ff1",
+        "timestamp": 1797910996008
+      },
+      {
+        "executionId": "d4af2685-2215-43eb-9a65-5912119f1771",
+        "chatSessionId": "sess_a9a57eb0-e9e4-4a82-8703-69e7cea910d2",
+        "timestamp": 1797912171975
+      }
+    ],
+    "3. Route component code paths through the resolver": [
+      {
+        "executionId": "5868a117-c97b-46e3-b91c-e9009c7078bc",
+        "chatSessionId": "sess_b92493ff-5198-43d1-b859-bd4114bbf3bc",
+        "timestamp": 1797913047966
+      },
+      {
+        "executionId": "5868a117-c97b-46e3-b91c-e9009c7078bc",
+        "chatSessionId": "sess_b92493ff-5198-43d1-b859-bd4114bbf3bc",
+        "timestamp": 1797913814995
+      }
+    ],
+    "4. Add component tests": [
+      {
+        "executionId": "5868a117-c97b-46e3-b91c-e9009c7078bc",
+        "chatSessionId": "sess_b92493ff-5198-43d1-b859-bd4114bbf3bc",
+        "timestamp": 1797914083912
+      }
+    ],
+    "5. Update documentation": [
+      {
+        "executionId": "5868a117-c97b-46e3-b91c-e9009c7078bc",
+        "chatSessionId": "sess_b92493ff-5198-43d1-b859-bd4114bbf3bc",
+        "timestamp": 1797914088094
+      }
+    ]
+  }
+}

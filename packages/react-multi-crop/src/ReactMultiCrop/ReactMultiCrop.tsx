@@ -1,23 +1,30 @@
 import React, { Component } from 'react';
-import { Canvas, FabricImage, Rect } from 'fabric';
+import { Canvas, FabricImage, FabricObject, Rect } from 'fabric';
 import { v4 as uuidv4 } from 'uuid';
 import {
   IAttribute,
   ICoord,
+  ICropProps,
+  ICropStyle,
   IOutputData,
   IReactMultiCropProps,
   IReactMultiCropStates,
 } from './interfaces';
 import Container from './components/Container';
-import { IRecordProps } from '..';
+import { DEFAULT_CROP_STYLE, componentStyleFromProps, resolveCropStyle } from './style';
+
+const STYLE_KEYS = [
+  'borderColor',
+  'cornerColor',
+  'cornerSize',
+  'cropBackgroundColor',
+  'cropBackgroundOpacity',
+  'transparentCorners',
+] as const;
 
 class ReactMultiCrop extends Component<IReactMultiCropProps, IReactMultiCropStates> {
   public static defaultProps: IReactMultiCropProps = {
-    borderColor: 'black',
-    cornerColor: 'black',
-    cornerSize: 13,
-    cropBackgroundColor: 'yellow',
-    cropBackgroundOpacity: 0.5,
+    ...DEFAULT_CROP_STYLE,
     disableZoom: false,
     height: 800,
     id: 'canvas',
@@ -29,7 +36,6 @@ class ReactMultiCrop extends Component<IReactMultiCropProps, IReactMultiCropStat
     record: {
       clippings: [],
     },
-    transparentCorners: true,
     width: 800,
     zoomChanged: undefined,
   };
@@ -80,31 +86,12 @@ class ReactMultiCrop extends Component<IReactMultiCropProps, IReactMultiCropStat
     // this.changeImage();
     const { canvas } = this.state;
     if (canvas) {
-      const {
-        zoomLevel,
-        activeObject,
-        height,
-        width,
-        borderColor,
-        cornerColor,
-        cornerSize,
-        transparentCorners,
-        cropBackgroundColor,
-        cropBackgroundOpacity,
-        record,
-        disableZoom = false,
-      } = this.props;
+      const { zoomLevel, activeObject, height, width, record, disableZoom = false } = this.props;
       const {
         zoomLevel: prevZoomLevel,
         activeObject: prevActive,
         height: prevHeight,
         width: prevWidth,
-        borderColor: prevBorderColor,
-        cornerColor: prevCornerColor,
-        cornerSize: prevCornerSize,
-        transparentCorners: prevTransparentCorners,
-        cropBackgroundColor: prevCropBackgroundColor,
-        cropBackgroundOpacity: prevCropBackgroundOpacity,
         record: prevRecord,
       } = prevProps;
       let shouldRender = false;
@@ -142,96 +129,60 @@ class ReactMultiCrop extends Component<IReactMultiCropProps, IReactMultiCropStat
         shouldRender = true;
       }
 
-      // handle crop elements
-      // TODO: remove this later
-      if (
-        borderColor !== prevBorderColor ||
-        cornerColor !== prevCornerColor ||
-        cornerSize !== prevCornerSize ||
-        transparentCorners !== prevTransparentCorners ||
-        cropBackgroundColor !== prevCropBackgroundColor ||
-        cropBackgroundOpacity !== prevCropBackgroundOpacity
-      ) {
-        const attribute: IAttribute = {
-          borderColor,
-          cornerColor,
-          cornerSize,
-          transparentCorners,
-          cropBackgroundColor,
-          cropBackgroundOpacity,
-        };
-        this.updateCropAttributes(canvas, attribute);
-        shouldRender = true;
-      }
-
-      // handle check each crops
-      // Experimental to check each clips
-      const previousRecord = prevRecord as IRecordProps;
-      if (Array.isArray(previousRecord.clippings) && record && Array.isArray(record?.clippings)) {
-        // populate different props
-        const differentObjects = record.clippings.filter((clip) => {
-          const prevClip = previousRecord.clippings.find(
-            (prev) => prev.id === clip.id || (prev.objectId && prev.objectId === clip.objectId),
-          );
-          if (!prevClip) {
-            return false;
-          }
-          return (
-            clip.style?.borderColor !== prevClip.style?.borderColor ||
-            clip.style?.cornerColor !== prevClip.style?.cornerColor ||
-            clip.style?.cornerSize !== prevClip.style?.cornerSize ||
-            clip.style?.transparentCorners !== prevClip.style?.transparentCorners ||
-            clip.style?.cropBackgroundColor !== prevClip.style?.cropBackgroundColor ||
-            clip.style?.cropBackgroundOpacity !== prevClip.style?.cropBackgroundOpacity
-          );
-        });
-        // take canvas objects
-        const canvasObjects = canvas.getObjects('rect');
-        if (Array.isArray(canvasObjects) && canvasObjects.length > 0) {
-          let affectedObj = 0;
-          // iterate each diff props
-          differentObjects.forEach((difObj) => {
-            const affectedObject = canvasObjects.find((obj) => {
-              return obj.id === difObj.id || obj.objectId === difObj.objectId;
-            });
-            if (!affectedObject) {
-              return;
-            }
-            affectedObject.borderColor = difObj.style?.borderColor || '';
-            affectedObject.cornerColor = difObj.style?.cornerColor || '';
-            affectedObject.cornerSize = difObj.style?.cornerSize || 0;
-            affectedObject.transparentCorners = difObj.style?.transparentCorners || false;
-            affectedObject.opacity = difObj.style?.cropBackgroundOpacity || 1;
-            affectedObject.set('fill', difObj.style?.cropBackgroundColor);
-            affectedObj += 1;
-          });
-          // check actual difference
-          if (affectedObj > 0) {
-            shouldRender = true;
-          }
+      // recompute style of each crop shape when component style or clip style changes
+      const componentStyleChanged = STYLE_KEYS.some((key) => this.props[key] !== prevProps[key]);
+      const prevClippings: Array<ICropProps> = Array.isArray(prevRecord?.clippings)
+        ? prevRecord.clippings
+        : [];
+      const clippings: Array<ICropProps> = Array.isArray(record?.clippings) ? record.clippings : [];
+      const componentStyle = componentStyleFromProps(this.props);
+      let styleApplied = false;
+      for (const rect of canvas.getObjects('rect')) {
+        const clip = this.findClip(clippings, rect);
+        let changed = componentStyleChanged;
+        if (!changed && clip) {
+          const prevClip = this.findClip(prevClippings, clip);
+          changed =
+            !!prevClip && STYLE_KEYS.some((key) => clip.style?.[key] !== prevClip.style?.[key]);
+        }
+        if (changed) {
+          this.applyStyle(rect, resolveCropStyle(clip?.style, componentStyle));
+          styleApplied = true;
         }
       }
-
+      if (styleApplied) {
+        shouldRender = true;
+      }
       if (shouldRender) {
         canvas.requestRenderAll();
       }
     }
   }
 
-  updateCropAttributes(canvas: Canvas, attribute: IAttribute) {
-    const objects = canvas.getObjects('rect');
-    if (Array.isArray(objects) && objects.length > 0) {
-      objects.forEach((object) => {
-        object.borderColor = attribute.borderColor || '';
-        object.cornerColor = attribute.cornerColor || '';
-        object.cornerSize = attribute.cornerSize || 0;
-        object.transparentCorners = attribute.transparentCorners || false;
-        object.opacity = attribute.cropBackgroundOpacity || 1;
-        object.set('fill', attribute.cropBackgroundColor);
-      });
-    }
+  /** Finds the clipping matching a shape (or clipping) by non-null id or objectId. */
+  private findClip(
+    clippings: Array<ICropProps>,
+    target: { id?: string | null; objectId?: string | null },
+  ): ICropProps | undefined {
+    return clippings.find(
+      (clip) =>
+        (target.id != null && clip.id === target.id) ||
+        (target.objectId != null && clip.objectId === target.objectId),
+    );
   }
 
+  /** Applies only the defined style keys to the shape. */
+  applyStyle(rect: FabricObject, style: ICropStyle): void {
+    const values: Record<string, unknown> = {};
+    if (style.borderColor !== undefined) values.borderColor = style.borderColor;
+    if (style.cornerColor !== undefined) values.cornerColor = style.cornerColor;
+    if (style.cornerSize !== undefined) values.cornerSize = style.cornerSize;
+    if (style.transparentCorners !== undefined)
+      values.transparentCorners = style.transparentCorners;
+    if (style.cropBackgroundColor !== undefined) values.fill = style.cropBackgroundColor;
+    if (style.cropBackgroundOpacity !== undefined) values.opacity = style.cropBackgroundOpacity;
+    rect.set(values);
+  }
   changeImage(): void {
     const { canvas } = this.state;
     if (!canvas) {
@@ -307,16 +258,7 @@ class ReactMultiCrop extends Component<IReactMultiCropProps, IReactMultiCropStat
     if (!canvas) {
       return;
     }
-    const {
-      record,
-      readonly,
-      borderColor,
-      cornerColor,
-      cornerSize,
-      transparentCorners,
-      cropBackgroundColor,
-      cropBackgroundOpacity,
-    } = this.props;
+    const { record, readonly } = this.props;
     if (record) {
       const inputObject = record.clippings;
       if (
@@ -324,37 +266,11 @@ class ReactMultiCrop extends Component<IReactMultiCropProps, IReactMultiCropStat
         inputObject.length > 0 &&
         typeof inputObject[0] === 'object'
       ) {
-        const attribute: IAttribute = {
-          borderColor,
-          cornerColor,
-          cornerSize,
-          transparentCorners,
-          cropBackgroundColor,
-          cropBackgroundOpacity,
-        };
+        const componentStyle = componentStyleFromProps(this.props);
         let totalRendered = 0;
         for (const coord of inputObject) {
-          if (coord.style) {
-            if (coord.style.cropBackgroundColor) {
-              attribute.cropBackgroundColor = coord.style.cropBackgroundColor;
-            }
-            if (coord.style.cropBackgroundOpacity) {
-              attribute.cropBackgroundOpacity = coord.style.cropBackgroundOpacity;
-            }
-            if (coord.style.borderColor) {
-              attribute.borderColor = coord.style.borderColor;
-            }
-            if (coord.style.cornerColor) {
-              attribute.cornerColor = coord.style.cornerColor;
-            }
-            if (coord.style.cornerSize) {
-              attribute.cornerSize = coord.style.cornerSize;
-            }
-            if (coord.style.transparentCorners) {
-              attribute.transparentCorners = coord.style.transparentCorners;
-            }
-          }
-          const rect = this.createObject(canvas, coord, attribute, readonly || false);
+          const style = resolveCropStyle(coord.style, componentStyle);
+          const rect = this.createObject(canvas, coord, style, readonly || false);
           if (rect) {
             canvas.add(rect);
             totalRendered += 1;
@@ -500,26 +416,11 @@ class ReactMultiCrop extends Component<IReactMultiCropProps, IReactMultiCropStat
     if (!canvas) {
       return;
     }
-    const {
-      borderColor,
-      cornerColor,
-      cornerSize,
-      transparentCorners,
-      cropBackgroundColor,
-      cropBackgroundOpacity,
-    } = this.props;
     const coor: ICoord = {
       id: null,
       rect: { x1: 0, y1: 0, x2: 0.2, y2: 0.2 },
     };
-    const attribute: IAttribute = {
-      borderColor,
-      cornerColor,
-      cornerSize,
-      transparentCorners,
-      cropBackgroundColor,
-      cropBackgroundOpacity,
-    };
+    const attribute = resolveCropStyle(undefined, componentStyleFromProps(this.props));
     const rect = this.createObject(canvas, coor, attribute, false);
     if (!rect) {
       return;
@@ -534,15 +435,8 @@ class ReactMultiCrop extends Component<IReactMultiCropProps, IReactMultiCropStat
     if (!canvas) {
       return;
     }
-    const {
-      readonly,
-      borderColor,
-      cornerColor,
-      cornerSize,
-      transparentCorners,
-      cropBackgroundColor,
-      cropBackgroundOpacity,
-    } = this.props;
+    const { readonly } = this.props;
+    const style = resolveCropStyle(undefined, componentStyleFromProps(this.props));
     if (options && options.target) {
       const left = options.target.left;
       const top = options.target.top;
@@ -553,12 +447,7 @@ class ReactMultiCrop extends Component<IReactMultiCropProps, IReactMultiCropStat
         top: top + 50,
         width: width * options.target.scaleX,
         height: height * options.target.scaleY,
-        borderColor,
-        cornerColor,
-        cornerSize,
-        transparentCorners,
-        cropBackgroundColor,
-        cropBackgroundOpacity,
+        ...style,
       };
       const rect = this.createObjectByAttribute(null, attribute, readonly || false);
       canvas.add(rect);
@@ -574,12 +463,7 @@ class ReactMultiCrop extends Component<IReactMultiCropProps, IReactMultiCropStat
         top: top,
         width: 100,
         height: 100,
-        borderColor,
-        cornerColor,
-        cornerSize,
-        transparentCorners,
-        cropBackgroundColor,
-        cropBackgroundOpacity,
+        ...style,
       };
       const rect = this.createObjectByAttribute(null, attribute, readonly || false);
       canvas.add(rect);
@@ -595,17 +479,25 @@ class ReactMultiCrop extends Component<IReactMultiCropProps, IReactMultiCropStat
     attribute: IAttribute,
     readonly: boolean,
   ): Rect {
+    const styleOptions: Record<string, unknown> = {};
+    if (attribute.borderColor !== undefined) styleOptions.borderColor = attribute.borderColor;
+    if (attribute.cornerColor !== undefined) styleOptions.cornerColor = attribute.cornerColor;
+    if (attribute.cornerSize !== undefined) styleOptions.cornerSize = attribute.cornerSize;
+    if (attribute.transparentCorners !== undefined) {
+      styleOptions.transparentCorners = attribute.transparentCorners;
+    }
+    if (attribute.cropBackgroundColor !== undefined) {
+      styleOptions.fill = attribute.cropBackgroundColor;
+    }
+    if (attribute.cropBackgroundOpacity !== undefined) {
+      styleOptions.opacity = attribute.cropBackgroundOpacity;
+    }
     const rect = new Rect({
       left: attribute.left,
       top: attribute.top,
       width: attribute.width,
       height: attribute.height,
-      borderColor: attribute.borderColor,
-      cornerColor: attribute.cornerColor,
-      cornerSize: attribute.cornerSize,
-      transparentCorners: attribute.transparentCorners,
-      fill: attribute.cropBackgroundColor,
-      opacity: attribute.cropBackgroundOpacity,
+      ...styleOptions,
       id: existingId,
       strokeWidth: 0,
       strokeUniform: true,
