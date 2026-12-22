@@ -84,7 +84,21 @@ export default tseslint.config(
   {
     rules: {
       "no-unused-vars": "warn",
-      "@typescript-eslint/no-require-imports": "warn",
+    },
+  },
+  {
+    // The TypeScript-aware rule is enabled above; the base rule misreports type signatures.
+    files: ["**/*.{ts,tsx}"],
+    rules: {
+      "no-unused-vars": "off",
+    },
+  },
+  {
+    // Cypress config and plugins are CommonJS.
+    files: ["examples/demo/cypress.config.js", "examples/demo/cypress/**/*.js"],
+    rules: {
+      "@typescript-eslint/no-require-imports": "off",
+      "no-unused-vars": ["warn", { args: "none" }],
     },
   },
 );

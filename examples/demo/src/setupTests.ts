@@ -6,9 +6,17 @@ const createContext = (canvas: HTMLCanvasElement) => {
       if (prop in target) return target[prop];
       if (prop === "measureText") return () => ({ width: 0 });
       if (prop === "getImageData" || prop === "createImageData") {
-        return (w = 1, h = 1) => ({ data: new Uint8ClampedArray(w * h * 4), width: w, height: h });
+        return (w = 1, h = 1) => ({
+          data: new Uint8ClampedArray(w * h * 4),
+          width: w,
+          height: h,
+        });
       }
-      if (prop === "createLinearGradient" || prop === "createRadialGradient" || prop === "createPattern") {
+      if (
+        prop === "createLinearGradient" ||
+        prop === "createRadialGradient" ||
+        prop === "createPattern"
+      ) {
         return () => ({ addColorStop: () => undefined });
       }
       return () => undefined;

@@ -4,7 +4,9 @@ import { act } from "react";
 import { it } from "vitest";
 import App from "./App";
 
-(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+(
+  globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
+).IS_REACT_ACT_ENVIRONMENT = true;
 
 it("renders without crashing", async () => {
   const div = document.createElement("div");
