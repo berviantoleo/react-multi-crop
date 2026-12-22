@@ -1,0 +1,329 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Add a StrictMode test to `packages/react-multi-crop/test/ReactMultiCrop.spec.tsx`": [
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797915249824
+      },
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797915259804
+      },
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797915374923
+      }
+    ],
+    "2.1 Add single-mount tests (no StrictMode)": [
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797915249952
+      },
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797915379111
+      },
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797915419872
+      }
+    ],
+    "2.2 Add interaction and prop tests": [
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797915250066
+      },
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797915423912
+      },
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797915530171
+      }
+    ],
+    "3.1 Make canvas initialization idempotent": [
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797915250173
+      },
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797915534994
+      },
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797915559803
+      }
+    ],
+    "3.2 Add unmount cleanup": [
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797915250255
+      },
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797915565075
+      },
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797915729864
+      }
+    ],
+    "3.3 Guard async image loading": [
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797915250346
+      },
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797915734006
+      },
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797915882124
+      }
+    ],
+    "3.4 Add fix-check tests": [
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797915250413
+      },
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797915886470
+      },
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797916256359
+      }
+    ],
+    "3.5 Confirm the exploration test (1.1) and preservation tests (2.1, 2.2) pass": [
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797915250509
+      },
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797916260308
+      },
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797916290195
+      }
+    ],
+    "4. Checkpoint": [
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797915250598
+      },
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797916294430
+      },
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797916468592
+      }
+    ],
+    "5.1 Add Vite config and entry": [
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797915250696
+      },
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797916472846
+      },
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797916503234
+      }
+    ],
+    "5.2 Update source files": [
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797915250794
+      },
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797916507658
+      },
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797916527146
+      }
+    ],
+    "5.3 Update `examples/demo/package.json`": [
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797915250860
+      },
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797916531965
+      },
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797916598715
+      }
+    ],
+    "5.4 Port `App.test.tsx` to Vitest": [
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797915250957
+      },
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797916603928
+      },
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797916644788
+      }
+    ],
+    "5.5 Add a Cypress check that the image remains after a click": [
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797915251038
+      },
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797916646171
+      },
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797916675095
+      }
+    ],
+    "6.1 Update workflows": [
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797915251124
+      },
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797916679344
+      },
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797916703073
+      }
+    ],
+    "6.2 Check `Dockerfile`, `deploy.sh`, `eslint.config.mjs`, and `.prettierignore`": [
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797915251212
+      },
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797916704367
+      },
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797916728499
+      }
+    ],
+    "7. Final checkpoint": [
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797915251325
+      },
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797916733380
+      },
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797916977970
+      }
+    ],
+    "1. Write exploration test that fails on unfixed code": [
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797915375030
+      }
+    ],
+    "2. Write preservation tests that pass on unfixed code": [
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797915530273
+      }
+    ],
+    "3. Fix `ReactMultiCrop` lifecycle": [
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797916290268
+      }
+    ],
+    "5. Migrate the demo to Vite": [
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797916675173
+      }
+    ],
+    "6. Update CI and deployment": [
+      {
+        "executionId": "dc2a909c-dbf2-441d-8a95-eac66665b5ee",
+        "chatSessionId": "sess_02bac468-1e36-4063-a806-ba6e9ce46dd9",
+        "timestamp": 1797916728618
+      }
+    ]
+  }
+}
