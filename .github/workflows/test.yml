@@ -44,12 +44,12 @@ jobs:
         run: |
           yarn docs
           yarn lerna run docs --scope @berviantoleo/react-multi-crop
+      - name: Test Demo
+        run: yarn lerna run test --scope @berviantoleo/react-multi-crop-demo
       - name: Try Build Demo
         run: yarn lerna run build --scope @berviantoleo/react-multi-crop-demo
         env:
-          SKIP_PREFLIGHT_CHECK: true
           PUBLIC_URL: /
-          DISABLE_ESLINT_PLUGIN: true
       # TODO; will give the docs to artifacts
       - name: Cypress run
         uses: cypress-io/github-action@v7
@@ -57,8 +57,6 @@ jobs:
           start: yarn start
           wait-on: 'http://localhost:3000'
           working-directory: examples/demo
-        env:
-          SKIP_PREFLIGHT_CHECK: true
       - name: Upload to Codecov
         uses: codecov/codecov-action@v7
         with:

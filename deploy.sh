@@ -1,9 +1,7 @@
 #!/bin/sh
 set -xe
 # prepare env
-export DISABLE_ESLINT_PLUGIN=true
 export PUBLIC_URL="/"
-export SKIP_PREFLIGHT_CHECK=true
 
 # prepare yarn
 corepack enable

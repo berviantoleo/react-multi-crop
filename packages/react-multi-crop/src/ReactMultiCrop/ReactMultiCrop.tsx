@@ -36,6 +36,8 @@ class ReactMultiCrop extends Component<IReactMultiCropProps, IReactMultiCropStat
 
   private REGEXP_ORIGINS = /^(\w+:)\/\/([^:/?#]*):?(\d*)/i;
 
+  private canvasInstance: Canvas | null = null;
+
   constructor(props: IReactMultiCropProps) {
     super(props);
 
@@ -51,9 +53,25 @@ class ReactMultiCrop extends Component<IReactMultiCropProps, IReactMultiCropStat
   }
 
   componentDidMount(): void {
-    const { canvas } = this.state;
-    if (!canvas) {
+    if (this.canvasInstance === null) {
       this.initialCanvas();
+    }
+  }
+
+  componentWillUnmount(): void {
+    const canvas = this.canvasInstance;
+    if (canvas === null) {
+      return;
+    }
+    this.canvasInstance = null;
+    canvas.off();
+    try {
+      // Fabric 7 returns a promise from dispose()
+      Promise.resolve(canvas.dispose()).catch((error: unknown) => {
+        console.error(error);
+      });
+    } catch (error) {
+      console.error(error);
     }
   }
 
@@ -269,9 +287,18 @@ class ReactMultiCrop extends Component<IReactMultiCropProps, IReactMultiCropStat
       if (isCrossOrigin) {
         options.crossOrigin = 'Anonymous';
       }
-      FabricImage.fromURL(image, options).then((result) => {
-        loadImageNow(result);
-      });
+      const startedCanvas = this.canvasInstance;
+      FabricImage.fromURL(image, options)
+        .then((result) => {
+          if (this.canvasInstance !== startedCanvas) {
+            // canvas was disposed or replaced while the image was loading
+            return;
+          }
+          loadImageNow(result);
+        })
+        .catch((error: unknown) => {
+          console.error(error);
+        });
     }
   }
 
@@ -463,7 +490,9 @@ class ReactMultiCrop extends Component<IReactMultiCropProps, IReactMultiCropStat
       this.isDragging = false;
       this.selection = true;
     });
-    this.setState({ canvas }, this.initialImage.bind(this));
+    this.canvasInstance = canvas;
+    // reset `initial` so a StrictMode remount reloads the image and crops
+    this.setState({ canvas, initial: true }, this.initialImage.bind(this));
   }
 
   addNew(): void {
