@@ -10,7 +10,7 @@ export const DEFAULT_CROP_STYLE: Readonly<ICropStyle> = {
   transparentCorners: true,
 };
 
-const STYLE_KEYS = [
+export const STYLE_KEYS = [
   'borderColor',
   'cornerColor',
   'cornerSize',
