@@ -8691,13 +8691,13 @@ __metadata:
   linkType: hard
 
 "canvas@npm:^3.2.0, canvas@npm:^3.2.3":
-  version: 3.2.3
-  resolution: "canvas@npm:3.2.3"
+  version: 3.2.5
+  resolution: "canvas@npm:3.2.5"
   dependencies:
     node-addon-api: "npm:^7.0.0"
     node-gyp: "npm:latest"
     prebuild-install: "npm:^7.1.3"
-  checksum: 10/88e3a30f0a9afbb74377111effaeeb3bbe05ea7387801840d25fd514afb706d5a10c30ddf93cf5be64044712559a4e6b4427d8d3557ba72259c29200adb7f348
+  checksum: 10/08de88059130b4d8079ea0ab95698256231f0a65ce40e6652cbfbbbe4755cc76f723013c8ecccdc7c150b618086a206cd160e2ce6e208f863dcc375e2df2996a
   languageName: node
   linkType: hard
 
