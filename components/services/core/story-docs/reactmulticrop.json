@@ -1,0 +1,256 @@
+{
+  "components": {
+    "reactmulticrop": {
+      "id": "reactmulticrop",
+      "name": "ReactMultiCrop",
+      "path": "./src/ReactMultiCrop/ReactMultiCrop.stories.tsx",
+      "import": "import { ReactMultiCrop } from '@berviantoleo/react-multi-crop';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "reactmulticrop--default-editable": {
+          "id": "reactmulticrop--default-editable",
+          "name": "Default Editable",
+          "snippet": "const DefaultEditable = () => (\n  <ReactMultiCrop\n    id=\"defaultEdit\"\n    image=\"https://picsum.photos/800\"\n    readonly={false}\n    includeDataUrl={false}\n    includeHtmlCanvas={false}\n    cropBackgroundColor=\"yellow\"\n    cropBackgroundOpacity={0.3}\n    input={{\n      onChange: fn(),\n    }}\n  />\n);",
+          "template": [
+            "const DefaultEditable = () => (\n  <ReactMultiCrop",
+            {
+              "kind": "attr",
+              "arg": "id",
+              "text": "\n    id=\"defaultEdit\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "image",
+              "text": "\n    image=\"https://picsum.photos/800\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "readonly",
+              "text": "\n    readonly={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "includeDataUrl",
+              "text": "\n    includeDataUrl={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "includeHtmlCanvas",
+              "text": "\n    includeHtmlCanvas={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "cropBackgroundColor",
+              "text": "\n    cropBackgroundColor=\"yellow\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "cropBackgroundOpacity",
+              "text": "\n    cropBackgroundOpacity={0.3}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "input",
+              "text": "\n    input={{\n      onChange: fn(),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "id",
+                "image",
+                "readonly",
+                "includeDataUrl",
+                "includeHtmlCanvas",
+                "cropBackgroundColor",
+                "cropBackgroundOpacity",
+                "input"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "reactmulticrop--touch-and-responsive": {
+          "id": "reactmulticrop--touch-and-responsive",
+          "name": "Touch And Responsive",
+          "snippet": "const TouchAndResponsive = () => (\n  <ReactMultiCrop\n    id=\"touchResponsive\"\n    image=\"https://picsum.photos/800\"\n    readonly={false}\n    responsive\n    showDeleteButton\n    includeDataUrl={false}\n    includeHtmlCanvas={false}\n    cropBackgroundColor=\"yellow\"\n    cropBackgroundOpacity={0.3}\n    input={{\n      onChange: fn(),\n    }}\n  />\n);",
+          "template": [
+            "const TouchAndResponsive = () => (\n  <ReactMultiCrop",
+            {
+              "kind": "attr",
+              "arg": "id",
+              "text": "\n    id=\"touchResponsive\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "image",
+              "text": "\n    image=\"https://picsum.photos/800\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "readonly",
+              "text": "\n    readonly={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "responsive",
+              "text": "\n    responsive",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showDeleteButton",
+              "text": "\n    showDeleteButton",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "includeDataUrl",
+              "text": "\n    includeDataUrl={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "includeHtmlCanvas",
+              "text": "\n    includeHtmlCanvas={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "cropBackgroundColor",
+              "text": "\n    cropBackgroundColor=\"yellow\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "cropBackgroundOpacity",
+              "text": "\n    cropBackgroundOpacity={0.3}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "input",
+              "text": "\n    input={{\n      onChange: fn(),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "id",
+                "image",
+                "readonly",
+                "responsive",
+                "showDeleteButton",
+                "includeDataUrl",
+                "includeHtmlCanvas",
+                "cropBackgroundColor",
+                "cropBackgroundOpacity",
+                "input"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "reactmulticrop--default-read-only": {
+          "id": "reactmulticrop--default-read-only",
+          "name": "Default Read Only",
+          "snippet": "const DefaultReadOnly = () => (\n  <ReactMultiCrop\n    id=\"defaultReadonly\"\n    image=\"https://picsum.photos/800\"\n    readonly\n    includeDataUrl={false}\n    includeHtmlCanvas={false}\n    cropBackgroundColor=\"yellow\"\n    cropBackgroundOpacity={0.3}\n    record={{\n      clippings: [\n        {\n          id: '1',\n          rect: {\n            x1: 0.1,\n            x2: 0.2,\n            y1: 0.1,\n            y2: 0.2,\n          },\n        },\n        {\n          id: '2',\n          rect: {\n            x1: 0.3,\n            x2: 0.4,\n            y1: 0.3,\n            y2: 0.4,\n          },\n        },\n        {\n          id: '3',\n          rect: {\n            x1: 0.8,\n            x2: 1.0,\n            y1: 0.8,\n            y2: 1.0,\n          },\n        },\n      ],\n    }}\n    input={{\n      onChange: fn(),\n    }}\n  />\n);",
+          "template": [
+            "const DefaultReadOnly = () => (\n  <ReactMultiCrop",
+            {
+              "kind": "attr",
+              "arg": "id",
+              "text": "\n    id=\"defaultReadonly\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "image",
+              "text": "\n    image=\"https://picsum.photos/800\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "readonly",
+              "text": "\n    readonly",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "includeDataUrl",
+              "text": "\n    includeDataUrl={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "includeHtmlCanvas",
+              "text": "\n    includeHtmlCanvas={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "cropBackgroundColor",
+              "text": "\n    cropBackgroundColor=\"yellow\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "cropBackgroundOpacity",
+              "text": "\n    cropBackgroundOpacity={0.3}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "record",
+              "text": "\n    record={{\n      clippings: [\n        {\n          id: '1',\n          rect: {\n            x1: 0.1,\n            x2: 0.2,\n            y1: 0.1,\n            y2: 0.2,\n          },\n        },\n        {\n          id: '2',\n          rect: {\n            x1: 0.3,\n            x2: 0.4,\n            y1: 0.3,\n            y2: 0.4,\n          },\n        },\n        {\n          id: '3',\n          rect: {\n            x1: 0.8,\n            x2: 1.0,\n            y1: 0.8,\n            y2: 1.0,\n          },\n        },\n      ],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "input",
+              "text": "\n    input={{\n      onChange: fn(),\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "id",
+                "image",
+                "readonly",
+                "includeDataUrl",
+                "includeHtmlCanvas",
+                "cropBackgroundColor",
+                "cropBackgroundOpacity",
+                "record",
+                "input"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

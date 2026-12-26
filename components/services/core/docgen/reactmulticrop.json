@@ -1,0 +1,882 @@
+{
+  "components": {
+    "reactmulticrop": {
+      "id": "reactmulticrop",
+      "path": "./src/ReactMultiCrop/ReactMultiCrop.stories.tsx",
+      "name": "ReactMultiCrop",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ReactMultiCrop",
+        "exportName": "default",
+        "filePath": "src/ReactMultiCrop/ReactMultiCrop.tsx",
+        "props": {
+          "activeObject": {
+            "name": "activeObject",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "IReactMultiCropProps",
+              "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+            },
+            "declarations": [
+              {
+                "name": "IReactMultiCropProps",
+                "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+              }
+            ]
+          },
+          "disableZoom": {
+            "name": "disableZoom",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "IReactMultiCropProps",
+              "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+            },
+            "declarations": [
+              {
+                "name": "IReactMultiCropProps",
+                "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'canvas'"
+            },
+            "parent": {
+              "name": "IReactMultiCropProps",
+              "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+            },
+            "declarations": [
+              {
+                "name": "IReactMultiCropProps",
+                "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+              }
+            ]
+          },
+          "image": {
+            "name": "image",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "IReactMultiCropProps",
+              "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+            },
+            "declarations": [
+              {
+                "name": "IReactMultiCropProps",
+                "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+              }
+            ]
+          },
+          "includeDataUrl": {
+            "name": "includeDataUrl",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "IReactMultiCropProps",
+              "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+            },
+            "declarations": [
+              {
+                "name": "IReactMultiCropProps",
+                "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+              }
+            ]
+          },
+          "includeHtmlCanvas": {
+            "name": "includeHtmlCanvas",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "IReactMultiCropProps",
+              "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+            },
+            "declarations": [
+              {
+                "name": "IReactMultiCropProps",
+                "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+              }
+            ]
+          },
+          "input": {
+            "name": "input",
+            "required": false,
+            "type": {
+              "name": "IInputProps"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "IReactMultiCropProps",
+              "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+            },
+            "declarations": [
+              {
+                "name": "IReactMultiCropProps",
+                "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+              }
+            ]
+          },
+          "onHover": {
+            "name": "onHover",
+            "required": false,
+            "type": {
+              "name": "(value: IOutputData | null) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "IReactMultiCropProps",
+              "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+            },
+            "declarations": [
+              {
+                "name": "IReactMultiCropProps",
+                "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+              }
+            ]
+          },
+          "onSelect": {
+            "name": "onSelect",
+            "required": false,
+            "type": {
+              "name": "(value: IOutputData | null) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "IReactMultiCropProps",
+              "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+            },
+            "declarations": [
+              {
+                "name": "IReactMultiCropProps",
+                "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+              }
+            ]
+          },
+          "readonly": {
+            "name": "readonly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "IReactMultiCropProps",
+              "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+            },
+            "declarations": [
+              {
+                "name": "IReactMultiCropProps",
+                "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+              }
+            ]
+          },
+          "record": {
+            "name": "record",
+            "required": false,
+            "type": {
+              "name": "IRecordProps"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "{\n      clippings: [],\n    }"
+            },
+            "parent": {
+              "name": "IReactMultiCropProps",
+              "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+            },
+            "declarations": [
+              {
+                "name": "IReactMultiCropProps",
+                "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "800"
+            },
+            "parent": {
+              "name": "IReactMultiCropProps",
+              "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+            },
+            "declarations": [
+              {
+                "name": "IReactMultiCropProps",
+                "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "800"
+            },
+            "parent": {
+              "name": "IReactMultiCropProps",
+              "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+            },
+            "declarations": [
+              {
+                "name": "IReactMultiCropProps",
+                "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+              }
+            ]
+          },
+          "tabIndex": {
+            "name": "tabIndex",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "IReactMultiCropProps",
+              "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+            },
+            "declarations": [
+              {
+                "name": "IReactMultiCropProps",
+                "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+              }
+            ]
+          },
+          "zoomChanged": {
+            "name": "zoomChanged",
+            "required": false,
+            "type": {
+              "name": "(value: number) => void"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "IReactMultiCropProps",
+              "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+            },
+            "declarations": [
+              {
+                "name": "IReactMultiCropProps",
+                "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+              }
+            ]
+          },
+          "zoomLevel": {
+            "name": "zoomLevel",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "IReactMultiCropProps",
+              "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+            },
+            "declarations": [
+              {
+                "name": "IReactMultiCropProps",
+                "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+              }
+            ]
+          },
+          "responsive": {
+            "name": "responsive",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Fit the canvas width to its parent container (never above `width`). Default false.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "IReactMultiCropProps",
+              "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+            },
+            "declarations": [
+              {
+                "name": "IReactMultiCropProps",
+                "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+              }
+            ]
+          },
+          "showDeleteButton": {
+            "name": "showDeleteButton",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Render a button that deletes the selected crops, for devices without a keyboard. Default false.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "IReactMultiCropProps",
+              "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+            },
+            "declarations": [
+              {
+                "name": "IReactMultiCropProps",
+                "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+              }
+            ]
+          },
+          "borderColor": {
+            "name": "borderColor",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "IReactMultiCropProps",
+              "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+            },
+            "declarations": [
+              {
+                "name": "IReactMultiCropProps",
+                "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+              }
+            ]
+          },
+          "cornerColor": {
+            "name": "cornerColor",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "IReactMultiCropProps",
+              "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+            },
+            "declarations": [
+              {
+                "name": "IReactMultiCropProps",
+                "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+              }
+            ]
+          },
+          "cornerSize": {
+            "name": "cornerSize",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "IReactMultiCropProps",
+              "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+            },
+            "declarations": [
+              {
+                "name": "IReactMultiCropProps",
+                "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+              }
+            ]
+          },
+          "cropBackgroundColor": {
+            "name": "cropBackgroundColor",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "IReactMultiCropProps",
+              "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+            },
+            "declarations": [
+              {
+                "name": "IReactMultiCropProps",
+                "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+              }
+            ]
+          },
+          "cropBackgroundOpacity": {
+            "name": "cropBackgroundOpacity",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "IReactMultiCropProps",
+              "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+            },
+            "declarations": [
+              {
+                "name": "IReactMultiCropProps",
+                "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+              }
+            ]
+          },
+          "transparentCorners": {
+            "name": "transparentCorners",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "IReactMultiCropProps",
+              "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+            },
+            "declarations": [
+              {
+                "name": "IReactMultiCropProps",
+                "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "IReactMultiCropProps",
+              "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+            },
+            "declarations": [
+              {
+                "name": "IReactMultiCropProps",
+                "fileName": "src/ReactMultiCrop/interfaces/index.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "activeObject": {
+          "name": "activeObject",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "disableZoom": {
+          "name": "disableZoom",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'canvas'"
+            }
+          }
+        },
+        "image": {
+          "name": "image",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "includeDataUrl": {
+          "name": "includeDataUrl",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "includeHtmlCanvas": {
+          "name": "includeHtmlCanvas",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "input": {
+          "name": "input",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "IInputProps"
+          },
+          "table": {
+            "type": {
+              "summary": "IInputProps"
+            }
+          }
+        },
+        "onHover": {
+          "name": "onHover",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: IOutputData | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: IOutputData | null) => void"
+            }
+          }
+        },
+        "onSelect": {
+          "name": "onSelect",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: IOutputData | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: IOutputData | null) => void"
+            }
+          }
+        },
+        "readonly": {
+          "name": "readonly",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "record": {
+          "name": "record",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "IRecordProps"
+          },
+          "table": {
+            "type": {
+              "summary": "IRecordProps"
+            },
+            "defaultValue": {
+              "summary": "object",
+              "detail": "{ clippings: [] }"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "800"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "800"
+            }
+          }
+        },
+        "tabIndex": {
+          "name": "tabIndex",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "zoomChanged": {
+          "name": "zoomChanged",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: number) => void"
+            }
+          }
+        },
+        "zoomLevel": {
+          "name": "zoomLevel",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "responsive": {
+          "name": "responsive",
+          "description": "Fit the canvas width to its parent container (never above `width`). Default false.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "showDeleteButton": {
+          "name": "showDeleteButton",
+          "description": "Render a button that deletes the selected crops, for devices without a keyboard. Default false.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "borderColor": {
+          "name": "borderColor",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "cornerColor": {
+          "name": "cornerColor",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "cornerSize": {
+          "name": "cornerSize",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "cropBackgroundColor": {
+          "name": "cropBackgroundColor",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "cropBackgroundOpacity": {
+          "name": "cropBackgroundOpacity",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "transparentCorners": {
+          "name": "transparentCorners",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        }
+      }
+    }
+  }
+}
