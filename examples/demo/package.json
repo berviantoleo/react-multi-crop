@@ -35,7 +35,7 @@
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.3.1",
-    "cypress": "~16.5.0",
+    "cypress": "~16.7.0",
     "fabric": "^7.2.0",
     "jsdom": "^31.3.0",
     "react": "^19.2.4",
